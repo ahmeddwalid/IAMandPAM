@@ -1,330 +1,345 @@
-import React, { useState } from 'react';
+import React, {useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+
+type Text = {en: string; ar: string};
 
 interface Step {
-  title: string;
+  title: Text;
   link: string;
-  duration: string;
-  focus: string;
+  duration: Text;
+  focus: Text;
 }
 
 interface Track {
   id: string;
-  name: string;
-  targetRole: string;
-  description: string;
-  estimatedWeeks: string;
+  name: Text;
+  roles: Text;
+  pace: Text;
+  description: Text;
   steps: Step[];
 }
 
 const TRACKS: Track[] = [
   {
     id: 'cloud_devsecops',
-    name: 'Cloud IAM & DevSecOps Engineer',
-    targetRole: 'Cloud Security Engineer, DevSecOps Engineer, Platform Security Specialist',
-    estimatedWeeks: '4–6 weeks',
-    description:
-      'Focuses on modern federated cloud identity, short-lived tokens, machine-to-machine workload federation, and secrets automation without standing privileges.',
+    name: {en: 'Cloud IAM and DevSecOps', ar: 'هوية السحابة و DevSecOps'},
+    roles: {
+      en: 'Cloud Security Engineer, DevSecOps Engineer, Platform Security Specialist',
+      ar: 'مهندس أمن السحابة، مهندس DevSecOps، أخصائي أمن المنصات',
+    },
+    pace: {en: '4 to 6 weeks', ar: 'من 4 إلى 6 أسابيع'},
+    description: {
+      en: 'Federated cloud identity, short-lived tokens, workload identity between machines, and secrets handled without standing privileges.',
+      ar: 'الهوية السحابية الموحدة، والرموز قصيرة العمر، وهوية الأنظمة فيما بينها، وإدارة الأسرار دون صلاحيات دائمة.',
+    },
     steps: [
       {
-        title: 'OAuth 2.0 & OIDC Core Mechanics',
+        title: {en: 'OAuth 2.0 and OIDC', ar: 'OAuth 2.0 و OIDC'},
         link: '/docs/protocols-iga/oauth2/',
-        duration: '1 week',
-        focus: 'Authorization code with PKCE, token validation, client credentials',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Authorization code with PKCE, token validation, client credentials',
+          ar: 'رمز التفويض مع PKCE، والتحقق من الرموز، وبيانات اعتماد العميل',
+        },
       },
       {
-        title: 'Cloud IAM & Multi-Cloud Federation',
+        title: {en: 'Cloud IAM and multi-cloud federation', ar: 'هوية السحابة والربط بين أكثر من سحابة'},
         link: '/docs/vendors/cloud-iam/',
-        duration: '1 week',
-        focus: 'AWS IAM Identity Center, GCP Workforce Pools, Azure Managed Identities',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'AWS IAM Identity Center, GCP workforce pools, Azure managed identities',
+          ar: 'AWS IAM Identity Center، ومجموعات القوى العاملة في GCP، والهويات المُدارة في Azure',
+        },
       },
       {
-        title: 'Workload & Machine Identities',
+        title: {en: 'Workload and machine identities', ar: 'هويات الأنظمة والآلات'},
         link: '/docs/fundamentals/workload-machine-identities/',
-        duration: '1 week',
-        focus: 'SPIFFE/SPIRE, Kubernetes ServiceAccount token projections, mTLS',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'SPIFFE and SPIRE, Kubernetes service account tokens, mTLS',
+          ar: 'SPIFFE و SPIRE، ورموز حسابات الخدمة في Kubernetes، و mTLS',
+        },
       },
       {
-        title: 'Lab: Secrets Management with Vault',
+        title: {en: 'Lab: secrets management with Vault', ar: 'مختبر: إدارة الأسرار باستخدام Vault'},
         link: '/docs/labs/secrets-vault/',
-        duration: '3 days',
-        focus: 'AppRole authentication, dynamic PostgreSQL credentials with lease expiry',
+        duration: {en: '3 days', ar: '3 أيام'},
+        focus: {
+          en: 'AppRole sign-in, dynamic PostgreSQL credentials that expire',
+          ar: 'تسجيل الدخول عبر AppRole، وبيانات اعتماد PostgreSQL مؤقتة تنتهي صلاحيتها',
+        },
       },
       {
-        title: 'Lab: DevOps CI/CD Workload Identity',
+        title: {en: 'Lab: CI/CD workload identity', ar: 'مختبر: هوية خطوط CI/CD'},
         link: '/docs/labs/devops-identity/',
-        duration: '3 days',
-        focus: 'GitHub Actions OIDC federation into AWS without static secret keys',
+        duration: {en: '3 days', ar: '3 أيام'},
+        focus: {
+          en: 'GitHub Actions OIDC federation into AWS with no static keys',
+          ar: 'ربط GitHub Actions بـ AWS عبر OIDC دون مفاتيح ثابتة',
+        },
       },
       {
-        title: 'Cloud Identity Interview Bank',
+        title: {en: 'Cloud identity interview questions', ar: 'أسئلة مقابلات هوية السحابة'},
         link: '/docs/interviews/cloud-questions/',
-        duration: '1 week',
-        focus: 'Service principals vs managed identities, permission boundaries, CA policies',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Service principals and managed identities, permission boundaries, Conditional Access',
+          ar: 'كيانات الخدمة والهويات المُدارة، وحدود الصلاحيات، والوصول المشروط',
+        },
       },
     ],
   },
   {
     id: 'pam_specialist',
-    name: 'Enterprise PAM Specialist',
-    targetRole: 'PAM Engineer, CyberArk Administrator, Privileged Access Architect',
-    estimatedWeeks: '5–7 weeks',
-    description:
-      'Grounded in the complete PAM lifecycle: credential vaulting, session isolation, credential injection, JIT brokering, and zero standing privilege architecture.',
+    name: {en: 'Enterprise PAM', ar: 'إدارة الوصول المميّز في المؤسسات'},
+    roles: {
+      en: 'PAM Engineer, CyberArk Administrator, Privileged Access Architect',
+      ar: 'مهندس PAM، مسؤول CyberArk، مصمم أنظمة الوصول المميّز',
+    },
+    pace: {en: '5 to 7 weeks', ar: 'من 5 إلى 7 أسابيع'},
+    description: {
+      en: 'The full PAM lifecycle: credential vaulting, isolated sessions, credential injection, just-in-time access, and zero standing privilege.',
+      ar: 'دورة PAM كاملة: خزن بيانات الاعتماد، وعزل الجلسات، وحقن بيانات الاعتماد، والوصول في الوقت المناسب، وإلغاء الصلاحيات الدائمة.',
+    },
     steps: [
       {
-        title: 'Privileged Access Fundamentals',
+        title: {en: 'Privileged access fundamentals', ar: 'أساسيات الوصول المميّز'},
         link: '/docs/pam-core/what-is-pam/',
-        duration: '1 week',
-        focus: 'The capability test, standing privilege elimination, vault vs session management',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'The capability test, removing standing privilege, vault versus session management',
+          ar: 'اختبار القدرة، وإزالة الصلاحيات الدائمة، والفرق بين الخزنة وإدارة الجلسات',
+        },
       },
       {
-        title: 'Complete PAM Architecture',
+        title: {en: 'Complete PAM architecture', ar: 'البنية الكاملة لـ PAM'},
         link: '/docs/pam-core/pam-architecture/',
-        duration: '1 week',
-        focus: 'PSM broker, CPM engine, target isolation, SIEM integration, HA/DR failover',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Session broker, password rotation engine, target isolation, SIEM, high availability',
+          ar: 'وسيط الجلسات، ومحرك تدوير كلمات المرور، وعزل الأنظمة المستهدفة، وربط SIEM، والتوافر العالي',
+        },
       },
       {
-        title: 'Identity Attack & Defense Techniques',
+        title: {en: 'Identity attacks and defenses', ar: 'هجمات الهوية وطرق الدفاع'},
         link: '/docs/pam-core/attack-defense/',
-        duration: '1 week',
-        focus: 'Kerberoasting, DCSync, Pass-the-Hash, token theft, detection telemetry',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Kerberoasting, DCSync, pass-the-hash, token theft, and how each is detected',
+          ar: 'Kerberoasting و DCSync و Pass-the-Hash وسرقة الرموز، وكيفية اكتشاف كل منها',
+        },
       },
       {
-        title: 'Vendor Architectures (CyberArk, Delinea, BeyondTrust)',
+        title: {en: 'Vendor architectures: CyberArk, Delinea, BeyondTrust', ar: 'بنى الموردين: CyberArk و Delinea و BeyondTrust'},
         link: '/docs/vendors/cyberark/',
-        duration: '1–2 weeks',
-        focus: 'Deep component topologies, distributed engines, cloud broker zones',
+        duration: {en: '1 to 2 weeks', ar: 'من أسبوع إلى أسبوعين'},
+        focus: {
+          en: 'Component layouts, distributed engines, cloud connector zones',
+          ar: 'توزيع المكونات، والمحركات الموزعة، ومناطق الربط السحابي',
+        },
       },
       {
-        title: 'Incident Playbooks: Privileged Account Compromise',
+        title: {en: 'Playbook: privileged account compromise', ar: 'دليل الاستجابة: اختراق حساب مميّز'},
         link: '/docs/scenarios/incident-compromised-privileged-account/',
-        duration: '3 days',
-        focus: 'Triage order, emergency credential rotation, blast radius containment',
+        duration: {en: '3 days', ar: '3 أيام'},
+        focus: {
+          en: 'Triage order, emergency credential rotation, limiting the damage',
+          ar: 'ترتيب الفرز، والتدوير الطارئ لبيانات الاعتماد، والحد من نطاق الضرر',
+        },
       },
       {
-        title: 'Lab: Hands-on PAM Deployment',
+        title: {en: 'Lab: hands-on PAM deployment', ar: 'مختبر: تطبيق عملي لـ PAM'},
         link: '/docs/labs/pam-trial/',
-        duration: '1 week',
-        focus: 'Vaulting, PSM-brokered RDP/SSH, CPM auto-rotation, recording inspection',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Vaulting, brokered RDP and SSH, automatic rotation, reviewing recordings',
+          ar: 'الخزن، وجلسات RDP و SSH عبر وسيط، والتدوير التلقائي، ومراجعة التسجيلات',
+        },
       },
     ],
   },
   {
     id: 'architect_iga',
-    name: 'IAM Architect & Identity Governance',
-    targetRole: 'Identity Architect, IGA Lead, IAM Program Manager, Security Director',
-    estimatedWeeks: '6–8 weeks',
-    description:
-      'Focuses on enterprise identity strategy, JML lifecycle pipelines, compliance framework mapping, cross-application segregation of duties (SoD), and program metrics.',
+    name: {en: 'IAM architecture and governance', ar: 'تصميم IAM والحوكمة'},
+    roles: {
+      en: 'Identity Architect, IGA Lead, IAM Program Manager, Security Director',
+      ar: 'مصمم أنظمة الهوية، قائد IGA، مدير برنامج IAM، مدير الأمن',
+    },
+    pace: {en: '6 to 8 weeks', ar: 'من 6 إلى 8 أسابيع'},
+    description: {
+      en: 'Identity strategy for a whole organization: joiner, mover and leaver pipelines, compliance mapping, segregation of duties, and program metrics.',
+      ar: 'استراتيجية الهوية على مستوى المؤسسة: مسارات الانضمام والانتقال والمغادرة، وربط متطلبات الامتثال، وفصل المهام، ومقاييس البرنامج.',
+    },
     steps: [
       {
-        title: 'Identity Lifecycle (JML) Engineering',
+        title: {en: 'Identity lifecycle: joiner, mover, leaver', ar: 'دورة حياة الهوية: الانضمام والانتقال والمغادرة'},
         link: '/docs/fundamentals/identity-lifecycle/',
-        duration: '1 week',
-        focus: 'State transitions, event-driven HR triggers, orphan account prevention',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'State changes, HR-driven triggers, preventing orphan accounts',
+          ar: 'تغيّر الحالات، والمحفزات القادمة من الموارد البشرية، ومنع الحسابات اليتيمة',
+        },
       },
       {
-        title: 'IGA Capabilities & SoD Matrices',
+        title: {en: 'IGA and segregation of duties', ar: 'حوكمة الهوية وفصل المهام'},
         link: '/docs/protocols-iga/iga/',
-        duration: '1 week',
-        focus: 'Access certifications, role mining algorithms, toxic combinations',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Access reviews, role mining, toxic combinations',
+          ar: 'مراجعات الوصول، واستخلاص الأدوار، والتركيبات الخطرة من الصلاحيات',
+        },
       },
       {
-        title: 'SCIM 2.0 In-Depth Provisioning',
+        title: {en: 'SCIM 2.0 provisioning', ar: 'التزويد عبر SCIM 2.0'},
         link: '/docs/protocols-iga/scim/',
-        duration: '1 week',
-        focus: 'Schema extensions, PATCH operations, bulk synchronization, idempotency',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'Schema extensions, PATCH operations, bulk sync, idempotency',
+          ar: 'توسيع المخطط، وعمليات PATCH، والمزامنة الجماعية، وتكرار الطلب دون أثر جانبي',
+        },
       },
       {
-        title: 'Regulatory Compliance Mapping',
+        title: {en: 'Compliance mapping', ar: 'ربط متطلبات الامتثال'},
         link: '/docs/reference/compliance-mapping/',
-        duration: '1 week',
-        focus: 'SOX 404, PCI DSS 4.0, ISO 27001:2022, NIST CSF 2.0 audit controls',
+        duration: {en: '1 week', ar: 'أسبوع'},
+        focus: {
+          en: 'SOX 404, PCI DSS 4.0, ISO 27001:2022, NIST CSF 2.0 controls',
+          ar: 'ضوابط SOX 404 و PCI DSS 4.0 و ISO 27001:2022 و NIST CSF 2.0',
+        },
       },
       {
-        title: 'Measuring an IAM Program (Metrics)',
+        title: {en: 'Measuring an IAM program', ar: 'قياس برنامج IAM'},
         link: '/docs/pam-core/iam-metrics/',
-        duration: '3 days',
-        focus: 'Operational definitions, drift metrics, coverage formulas without fake benchmarks',
+        duration: {en: '3 days', ar: '3 أيام'},
+        focus: {
+          en: 'Clear definitions, drift metrics, coverage formulas with no invented benchmarks',
+          ar: 'تعريفات واضحة، ومقاييس الانحراف، وصيغ التغطية دون أرقام مرجعية مختلقة',
+        },
       },
       {
-        title: 'IAM Architecture Interview Bank',
+        title: {en: 'Architecture interview questions', ar: 'أسئلة مقابلات التصميم'},
         link: '/docs/interviews/architecture-questions/',
-        duration: '1–2 weeks',
-        focus: 'Enterprise migration design, hybrid directory topologies, break-glass strategies',
+        duration: {en: '1 to 2 weeks', ar: 'من أسبوع إلى أسبوعين'},
+        focus: {
+          en: 'Migration design, hybrid directory layouts, break-glass accounts',
+          ar: 'تصميم الترحيل، وتوزيع الأدلة الهجينة، وحسابات الطوارئ',
+        },
       },
     ],
   },
 ];
 
 export default function LearningTrack() {
-  const [activeTrackId, setActiveTrackId] = useState<string>('cloud_devsecops');
+  const {i18n} = useDocusaurusContext();
+  const lang: keyof Text = i18n.currentLocale === 'ar' ? 'ar' : 'en';
+  const [activeId, setActiveId] = useState<string>(TRACKS[0].id);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const track = TRACKS.find((t) => t.id === activeId) ?? TRACKS[0];
 
-  const currentTrack = TRACKS.find((t) => t.id === activeTrackId) || TRACKS[0];
+  const ui =
+    lang === 'ar'
+      ? {
+          eyebrow: 'مسارات حسب الدور',
+          heading: 'اختر الدور الذي تستهدفه',
+          lede: 'كل مسار يرتب الصفحات والمختبرات وأسئلة المقابلات لدور واحد، بحيث تبني كل خطوة على ما قبلها.',
+          roles: 'الوظائف المستهدفة',
+          pace: 'المدة',
+          tablist: 'المسارات',
+        }
+      : {
+          eyebrow: 'Role tracks',
+          heading: 'Pick the role you are working toward',
+          lede: 'Each track orders the pages, labs, and interview questions for one role, so every step builds on the one before it.',
+          roles: 'Target roles',
+          pace: 'Pace',
+          tablist: 'Tracks',
+        };
+
+  // Arrow keys move between tabs, as the WAI-ARIA tabs pattern expects.
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const forward = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight';
+    const back = lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
+    let next = -1;
+    if (e.key === forward) next = (index + 1) % TRACKS.length;
+    if (e.key === back) next = (index - 1 + TRACKS.length) % TRACKS.length;
+    if (next >= 0) {
+      e.preventDefault();
+      setActiveId(TRACKS[next].id);
+      tabRefs.current[next]?.focus();
+    }
+  };
 
   return (
-    <div
-      style={{
-        margin: '2rem 0',
-        padding: '1.5rem',
-        background: 'var(--warm-1)',
-        border: '1px solid var(--warm-3)',
-        borderRadius: '4px',
-        boxShadow: 'var(--ifm-global-shadow-lw)',
-      }}
-    >
-      <div
-        style={{
-          fontSize: '0.8rem',
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-          color: 'var(--accent-600)',
-          marginBottom: '0.5rem',
-        }}
-      >
-        Reading tracks
-      </div>
-      <h3
-        style={{
-          margin: '0 0 0.5rem',
-          fontSize: '1.4rem',
-          fontFamily: 'var(--ifm-heading-font-family)',
-          color: 'var(--ink-1)',
-        }}
-      >
-        Pick the role you are working toward
-      </h3>
-      <p style={{ margin: '0 0 1.25rem', fontSize: '0.925rem', color: 'var(--ink-2)', lineHeight: 1.55 }}>
-        Each track lists the pages, diagrams, labs, and interview questions for one role, in the order that builds on
-        itself.
-      </p>
+    <div className="tracks">
+      <div className="tracks__eyebrow">{ui.eyebrow}</div>
+      <h2 className="tracks__heading" id="tracks-heading">
+        {ui.heading}
+      </h2>
+      <p className="tracks__lede">{ui.lede}</p>
 
-      {/* Track Selection Tabs */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '0.5rem',
-          marginBottom: '1.5rem',
-          borderBottom: '1px solid var(--warm-3)',
-          paddingBottom: '0.75rem',
-        }}
-      >
-        {TRACKS.map((track) => {
-          const isActive = track.id === activeTrackId;
+      <div className="tracks__tabs" role="tablist" aria-label={ui.tablist}>
+        {TRACKS.map((t, i) => {
+          const active = t.id === activeId;
           return (
             <button
-              key={track.id}
-              type="button"
-              onClick={() => setActiveTrackId(track.id)}
-              style={{
-                padding: '0.5rem 1rem',
-                border: `1px solid ${isActive ? 'var(--accent-500)' : 'var(--warm-3)'}`,
-                borderRadius: '8px',
-                background: isActive ? 'var(--accent-100)' : 'var(--warm-0)',
-                color: isActive ? 'var(--accent-700)' : 'var(--ink-2)',
-                fontWeight: isActive ? 600 : 500,
-                fontSize: '0.875rem',
-                cursor: 'pointer',
-                transition: 'all 120ms ease',
+              key={t.id}
+              ref={(el) => {
+                tabRefs.current[i] = el;
               }}
+              type="button"
+              role="tab"
+              id={`track-tab-${t.id}`}
+              aria-selected={active}
+              aria-controls="track-panel"
+              tabIndex={active ? 0 : -1}
+              className={`tracks__tab${active ? ' is-active' : ''}`}
+              onClick={() => setActiveId(t.id)}
+              onKeyDown={(e) => onKeyDown(e, i)}
             >
-              {track.name}
+              {t.name[lang]}
             </button>
           );
         })}
       </div>
 
-      {/* Active Track Header */}
+      {/* The key remounts the panel on every switch, which replays the entrance animation. */}
       <div
-        style={{
-          padding: '1rem 1.25rem',
-          background: 'var(--warm-0)',
-          border: '1px solid var(--warm-2)',
-          borderRadius: '4px',
-          marginBottom: '1.25rem',
-        }}
+        key={track.id}
+        className="tracks__panel"
+        role="tabpanel"
+        id="track-panel"
+        aria-labelledby={`track-tab-${track.id}`}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <div>
-            <h4 style={{ margin: '0 0 0.25rem', fontSize: '1.2rem', color: 'var(--ink-1)' }}>{currentTrack.name}</h4>
-            <div style={{ fontSize: '0.85rem', color: 'var(--ink-3)' }}>
-              <strong>Target Roles:</strong> {currentTrack.targetRole}
+        <div className="tracks__summary">
+          <p className="tracks__desc">{track.description[lang]}</p>
+          <dl className="tracks__facts">
+            <div>
+              <dt>{ui.roles}</dt>
+              <dd>{track.roles[lang]}</dd>
             </div>
-          </div>
-          <span
-            style={{
-              padding: '0.25rem 0.6rem',
-              borderRadius: '4px',
-              background: 'var(--warm-2)',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              color: 'var(--accent-700)',
-            }}
-          >
-            Pace: {currentTrack.estimatedWeeks}
-          </span>
+            <div>
+              <dt>{ui.pace}</dt>
+              <dd>{track.pace[lang]}</dd>
+            </div>
+          </dl>
         </div>
-        <p style={{ margin: '0.75rem 0 0', fontSize: '0.9rem', color: 'var(--ink-2)', lineHeight: 1.55 }}>
-          {currentTrack.description}
-        </p>
-      </div>
-
-      {/* Step Sequence */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        {currentTrack.steps.map((step, idx) => (
-          <div
-            key={step.title}
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '1rem',
-              padding: '0.875rem 1rem',
-              background: 'var(--warm-0)',
-              border: '1px solid var(--warm-3)',
-              borderRadius: '4px',
-            }}
-          >
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '50%',
-                background: 'var(--accent-500)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                flexShrink: 0,
-              }}
-            >
-              {idx + 1}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <Link
-                  to={step.link}
-                  style={{
-                    fontWeight: 600,
-                    fontSize: '0.95rem',
-                    color: 'var(--accent-600)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  {step.title}
+        <ol className="tracks__steps">
+          {track.steps.map((step, i) => (
+            <li key={step.link} className="tracks__step" style={{'--i': i} as React.CSSProperties}>
+              <span className="tracks__num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="tracks__body">
+                <Link className="tracks__link" to={step.link}>
+                  {step.title[lang]}
                 </Link>
-                <span style={{ fontSize: '0.8rem', color: 'var(--ink-4)', fontStyle: 'italic' }}>{step.duration}</span>
+                <span className="tracks__time">{step.duration[lang]}</span>
+                <p className="tracks__focus">{step.focus[lang]}</p>
               </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--ink-3)', marginTop: '0.2rem' }}>
-                <strong>Key Mastery:</strong> {step.focus}
-              </div>
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );

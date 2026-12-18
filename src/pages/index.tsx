@@ -1,203 +1,116 @@
+import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Drawio from '../components/Drawio';
 import LearningTrack from '../components/LearningTrack';
+import IdentityFlow from '../components/IdentityFlow';
 import topicMap from '!!raw-loader!../../static/diagrams/topic-map.drawio';
 
-const path = [
+type Stage = {to: string; title: string; time: string; what: string; action: string};
+
+const stages: Stage[] = [
   {
     to: '/docs/fundamentals/',
-    title: 'IAM Fundamentals',
-    time: '6-8 evenings',
-    why: 'The vocabulary and models every later section assumes: AAA, the identity lifecycle, least privilege, zero trust.',
+    title: 'Learn the basics',
+    time: '6 to 8 evenings',
+    what: 'Identity, authentication, authorization, least privilege, and how an account moves from joiner to leaver.',
+    action: 'Open IAM Fundamentals',
   },
   {
     to: '/docs/protocols-iga/',
-    title: 'Identity Protocols & IGA',
-    time: '3-4 weeks',
-    why: 'The heaviest section. LDAP, SAML, OAuth, OIDC, and SCIM are the machinery every vendor and every interview question builds on.',
+    title: 'Learn the protocols',
+    time: '3 to 4 weeks',
+    what: 'SAML, OAuth 2.0, OIDC, SCIM, and Kerberos: how a sign-in actually travels between systems.',
+    action: 'Open Identity Protocols',
   },
   {
     to: '/docs/pam-core/',
-    title: 'PAM Core',
-    time: '2-3 weeks',
-    why: 'Privileged access sits on top of IAM concepts: vaulting, session management, JIT, and the full PAM architecture.',
-  },
-  {
-    to: '/docs/vendors/',
-    title: 'Vendor Landscape',
-    time: '1-2 weeks',
-    why: 'Evaluation only makes sense once you know what the products do underneath; this section assumes the first three.',
-  },
-  {
-    to: '/docs/scenarios/',
-    title: 'Scenarios & Troubleshooting',
-    time: '2 weeks',
-    why: 'Concrete failure modes tie the theory back to operations, and the interview answers draw on these cases.',
+    title: 'Protect admin access',
+    time: '2 to 3 weeks',
+    what: 'Vaulting, session recording, and just-in-time access for the accounts that can change everything else.',
+    action: 'Open PAM Core',
   },
   {
     to: '/docs/labs/',
-    title: 'Hands-On Labs',
-    time: '2-4 weeks, in parallel',
-    why: 'Seventeen projects that prove the material on free and open-source tools. Run these alongside the reading; the evidence is worth more than the notes.',
+    title: 'Build it in a lab',
+    time: 'Alongside stages 1 to 3',
+    what: 'Free home labs with Active Directory, Keycloak, SCIM, and Vault, so you have work to show.',
+    action: 'Open the labs',
   },
   {
     to: '/docs/interviews/',
-    title: 'Interview Preparation',
-    time: '2-4 weeks, at the end',
-    why: 'Question banks with full answers, grounded in everything above, plus STAR templates for the behavioral round.',
+    title: 'Get interview ready',
+    time: 'The last 2 to 4 weeks',
+    what: 'Question banks with folded answers to test yourself, then the certification and career pages.',
+    action: 'Open the question banks',
+  },
+];
+
+const stagesAr: Stage[] = [
+  {
+    to: '/docs/fundamentals/',
+    title: 'تعلّم الأساسيات',
+    time: 'من 6 إلى 8 أمسيات',
+    what: 'الهوية والمصادقة والتفويض ومبدأ الامتياز الأقل، وكيف ينتقل الحساب من الانضمام إلى المغادرة.',
+    action: 'افتح أساسيات IAM',
   },
   {
-    to: '/docs/careers/',
-    title: 'Certifications & Career',
-    time: 'A weekend to plan; exam prep separately',
-    why: 'Verified certification facts and the two career tracks, with an honest look at the Middle East and Egypt markets.',
+    to: '/docs/protocols-iga/',
+    title: 'تعلّم البروتوكولات',
+    time: 'من 3 إلى 4 أسابيع',
+    what: 'SAML و OAuth 2.0 و OIDC و SCIM و Kerberos: كيف ينتقل تسجيل الدخول فعلياً بين الأنظمة.',
+    action: 'افتح قسم البروتوكولات',
+  },
+  {
+    to: '/docs/pam-core/',
+    title: 'احمِ صلاحيات المسؤولين',
+    time: 'من 2 إلى 3 أسابيع',
+    what: 'خزن بيانات الاعتماد وتسجيل الجلسات والوصول في الوقت المناسب للحسابات التي تتحكم في كل شيء آخر.',
+    action: 'افتح قسم PAM',
+  },
+  {
+    to: '/docs/labs/',
+    title: 'طبّق في مختبر',
+    time: 'بالتوازي مع المراحل 1 إلى 3',
+    what: 'مختبرات منزلية مجانية تضم Active Directory و Keycloak و SCIM و Vault، لتملك عملاً تعرضه.',
+    action: 'افتح المختبرات',
+  },
+  {
+    to: '/docs/interviews/',
+    title: 'استعد للمقابلات',
+    time: 'آخر 2 إلى 4 أسابيع',
+    what: 'بنوك أسئلة بإجابات مطوية لتختبر نفسك، ثم صفحات الشهادات والمسار المهني.',
+    action: 'افتح بنوك الأسئلة',
   },
 ];
 
 const sections = [
-  {
-    to: '/docs/fundamentals/',
-    title: 'IAM Fundamentals',
-    desc: 'What IAM is, the AAA model, the identity lifecycle, authentication and authorization mechanics.',
-  },
-  {
-    to: '/docs/protocols-iga/',
-    title: 'Identity Protocols & IGA',
-    desc: 'LDAP, SAML, OAuth, OIDC, SCIM, and the governance machinery around them.',
-  },
-  {
-    to: '/docs/pam-core/',
-    title: 'PAM Core',
-    desc: 'Privileged access: vaulting, session management, just-in-time access, and the complete PAM architecture.',
-  },
-  {
-    to: '/docs/vendors/',
-    title: 'Vendor Landscape',
-    desc: 'CyberArk, Delinea, BeyondTrust, the Microsoft stack, cloud IAM, and governance tools.',
-  },
-  {
-    to: '/docs/scenarios/',
-    title: 'Scenarios & Troubleshooting',
-    desc: 'Real workflows, failure modes, and incident response for identity systems.',
-  },
-  {
-    to: '/docs/interviews/',
-    title: 'Interview Preparation',
-    desc: 'Conceptual, protocol, scenario, and architecture questions with full answers.',
-  },
-  {
-    to: '/docs/careers/',
-    title: 'Certifications & Career',
-    desc: 'Verified certification facts and the IAM and PAM career tracks.',
-  },
-  {
-    to: '/docs/labs/',
-    title: 'Hands-On Labs & Projects',
-    desc: 'A home lab with Active Directory, Keycloak, and cloud IAM, built on free and trial tools.',
-  },
-];
-
-const pathAr = [
-  {
-    to: '/docs/fundamentals/',
-    title: 'أساسيات إدارة الهوية والوصول (IAM)',
-    time: '6–8 فترات مسائية',
-    why: 'المصطلحات والمفاهيم التي تبنى عليها بقية الأقسام: نموذج AAA، دورة حياة الهوية، مبدأ الامتياز الأقل، وبنية الثقة المعدومة.',
-  },
-  {
-    to: '/docs/protocols-iga/',
-    title: 'بروتوكولات الهوية وحوكمتها (IGA)',
-    time: '3–4 أسابيع',
-    why: 'القسم الأهم فنياً: LDAP و SAML و OAuth و OIDC و SCIM هي المحركات الأساسية لكافة الأنظمة والمقابلات المهنية.',
-  },
-  {
-    to: '/docs/pam-core/',
-    title: 'أساسيات إدارة الوصول المميّز (PAM)',
-    time: '2–3 أسابيع',
-    why: 'الحسابات ذات الامتيازات العالية: الخزائن الرقمية، إدارة الجلسات، الوصول في الوقت المناسب (JIT)، وبنية PAM الشاملة.',
-  },
-  {
-    to: '/docs/vendors/',
-    title: 'منظومة الموردين والتقنيات',
-    time: '1–2 أسابيع',
-    why: 'فهم الفروقات التقنية بين CyberArk و Delinea و BeyondTrust ومنظومة Microsoft وحلول السحابة بعد فهم الأساسيات.',
-  },
-  {
-    to: '/docs/scenarios/',
-    title: 'السيناريوهات العملية واستكشاف الأخطاء',
-    time: '2 أسبوعان',
-    why: 'ربط المعرفة النظرية بالتشغيل الفعلي وحوادث الاختراق واستكشاف أخطاء الشهادات والبروتوكولات.',
-  },
-  {
-    to: '/docs/labs/',
-    title: 'المختبرات والمشاريع التطبيقية',
-    time: '2–4 أسابيع بالتوازي',
-    why: 'مشاريع عملية مثبتة بأدوات مجانية ومفتوحة المصدر تثبت المعرفة العملية وتبني معرض أعمالك التقني.',
-  },
-  {
-    to: '/docs/interviews/',
-    title: 'التحضير للمقابلات المهنية',
-    time: '2–4 أسابيع في الختام',
-    why: 'بنك أسئلة شامل مع إجابات نموذجية معللة، ونماذج STAR للمقابلات السلوكية.',
-  },
-  {
-    to: '/docs/careers/',
-    title: 'الشهادات والمسار المهني',
-    time: 'عطلة نهاية أسبوع للتخطيط',
-    why: 'بيانات موثقة للشهادات الاحترافية ومسارات التطور الوظيفي مع تركيز خاص على سوق الخليج العربي ومصر.',
-  },
+  {to: '/docs/fundamentals/', title: 'IAM Fundamentals', desc: 'The AAA model, the identity lifecycle, authentication and authorization.'},
+  {to: '/docs/protocols-iga/', title: 'Identity Protocols & IGA', desc: 'LDAP, SAML, OAuth, OIDC, SCIM, and governance.'},
+  {to: '/docs/pam-core/', title: 'PAM Core', desc: 'Vaulting, sessions, just-in-time access, PAM architecture.'},
+  {to: '/docs/vendors/', title: 'Vendor Landscape', desc: 'CyberArk, Delinea, BeyondTrust, Microsoft, cloud IAM.'},
+  {to: '/docs/scenarios/', title: 'Scenarios & Troubleshooting', desc: 'Workflows, failure modes, and incident playbooks.'},
+  {to: '/docs/labs/', title: 'Hands-On Labs', desc: 'Active Directory, Keycloak, cloud IAM, and Vault on free tools.'},
+  {to: '/docs/interviews/', title: 'Interview Preparation', desc: 'Conceptual, protocol, scenario, and architecture questions.'},
+  {to: '/docs/careers/', title: 'Certifications & Career', desc: 'Verified exam facts and the IAM and PAM career tracks.'},
 ];
 
 const sectionsAr = [
-  {
-    to: '/docs/fundamentals/',
-    title: 'أساسيات إدارة الهوية والوصول (IAM)',
-    desc: 'مفهوم IAM، نموذج AAA، دورة حياة الهوية، وآليات المصادقة والترخيص الحديثة.',
-  },
-  {
-    to: '/docs/protocols-iga/',
-    title: 'بروتوكولات الهوية وحوكمتها (IGA)',
-    desc: 'دراسة متعمقة لـ LDAP و SAML و OAuth و OIDC و SCIM وآليات الحوكمة والفصل بين المهام.',
-  },
-  {
-    to: '/docs/pam-core/',
-    title: 'إدارة الوصول المميّز (PAM)',
-    desc: 'حماية الحسابات الحساسة: الخزائن، إدارة الجلسات، الوصول الفوري، وبنية الثقة المعدومة.',
-  },
-  {
-    to: '/docs/vendors/',
-    title: 'منظومة الموردين والتقنيات',
-    desc: 'مقارنات تقنية وبنى معمارية لـ CyberArk و Delinea و BeyondTrust و Microsoft وحلول السحابة.',
-  },
-  {
-    to: '/docs/scenarios/',
-    title: 'السيناريوهات العملية واستكشاف الأخطاء',
-    desc: 'إجراءات التشغيل، الاستجابة للحوادث، واستكشاف أخطاء بروتوكولات الهوية عملياً.',
-  },
-  {
-    to: '/docs/interviews/',
-    title: 'التحضير للمقابلات المهنية',
-    desc: 'أسئلة مفاهيمية وبروتوكولية وسيناريوهات معمارية مع إجابات فنية دقيقة.',
-  },
-  {
-    to: '/docs/careers/',
-    title: 'الشهادات والمسار المهني',
-    desc: 'تحليل دقيق لشهادات الأمان ومسارات الترقي المهني في أسواق العمل الإقليمية والعالمية.',
-  },
-  {
-    to: '/docs/labs/',
-    title: 'المختبرات والمشاريع التطبيقية',
-    desc: 'مختبرات متكاملة تشمل Active Directory و Keycloak والربط السحابي وإدارة الأسرار.',
-  },
+  {to: '/docs/fundamentals/', title: 'أساسيات إدارة الهوية والوصول', desc: 'نموذج AAA ودورة حياة الهوية والمصادقة والتفويض.'},
+  {to: '/docs/protocols-iga/', title: 'بروتوكولات الهوية وحوكمتها', desc: 'LDAP و SAML و OAuth و OIDC و SCIM والحوكمة.'},
+  {to: '/docs/pam-core/', title: 'إدارة الوصول المميّز', desc: 'الخزن والجلسات والوصول في الوقت المناسب وبنية PAM.'},
+  {to: '/docs/vendors/', title: 'منظومة الموردين', desc: 'CyberArk و Delinea و BeyondTrust و Microsoft وهوية السحابة.'},
+  {to: '/docs/scenarios/', title: 'السيناريوهات واستكشاف الأخطاء', desc: 'إجراءات العمل وأنماط الأعطال وأدلة الاستجابة للحوادث.'},
+  {to: '/docs/labs/', title: 'المختبرات العملية', desc: 'Active Directory و Keycloak وهوية السحابة و Vault بأدوات مجانية.'},
+  {to: '/docs/interviews/', title: 'التحضير للمقابلات', desc: 'أسئلة مفاهيمية وبروتوكولية وسيناريوهات وأسئلة تصميم.'},
+  {to: '/docs/careers/', title: 'الشهادات والمسار المهني', desc: 'معلومات موثقة عن الاختبارات ومساري IAM و PAM.'},
 ];
 
 export default function Home() {
-  const { i18n } = useDocusaurusContext();
+  const {i18n} = useDocusaurusContext();
   const isAr = i18n.currentLocale === 'ar';
-
-  const currentPath = isAr ? pathAr : path;
+  const currentStages = isAr ? stagesAr : stages;
   const currentSections = isAr ? sectionsAr : sections;
 
   return (
@@ -205,132 +118,123 @@ export default function Home() {
       title={isAr ? 'الرئيسية' : 'Home'}
       description={
         isAr
-          ? 'مرجع تقني وهندسي متكامل في إدارة الهوية والوصول (IAM) وإدارة الوصول المميّز (PAM) والمسار المهني في الأمن السيبراني.'
-          : 'A working reference on identity and access management, privileged access management, and the security career track, built section by section.'
+          ? 'مرجع عملي في إدارة الهوية والوصول (IAM) وإدارة الوصول المميّز (PAM)، مع مسار تعلّم ومختبرات وأسئلة مقابلات.'
+          : 'A practical reference on identity and access management and privileged access management, with a learning path, labs, and interview questions.'
       }
     >
-      <main className="home-main">
-        <div className="home-intro">
-          <h1>{isAr ? 'مرجع إدارة الهوية والوصول (IAM & PAM)' : 'IAM & PAM Reference'}</h1>
-          <p className="home-lede">
-            {isAr
-              ? 'دليل مرجعي وهندسي شامل في إدارة الهوية والوصول، مكتوب بأسلوب تطبيقي مباشر بعيداً عن العموميات: الأساسيات، البروتوكولات، الوصول المميّز، منظومة الموردين، استكشاف الأخطاء، المقابلات المهنية، الشهادات الاحترافية، والمختبرات العملية.'
-              : 'A practical reference on identity and access management: the fundamentals, the protocols, privileged access, the vendors, troubleshooting, interview preparation, certifications, and hands-on labs. Start with the fundamentals if you are new, or jump to the labs if you want to build something today.'}
-          </p>
-        </div>
+      <main className="home">
+        <header className="home-hero">
+          <div className="home-hero__text">
+            <p className="home-hero__eyebrow anim-rise" style={{'--d': 0} as React.CSSProperties}>
+              {isAr ? 'إدارة الهوية والوصول، بشرح عملي' : 'Identity and access management, explained for practice'}
+            </p>
+            <h1 className="home-hero__title anim-rise" style={{'--d': 1} as React.CSSProperties}>
+              {isAr ? 'مرجع IAM و PAM' : 'IAM & PAM Reference'}
+            </h1>
+            <p className="home-hero__lede anim-rise" style={{'--d': 2} as React.CSSProperties}>
+              {isAr
+                ? 'كيف يسجّل الناس دخولهم، وكيف تُمنح الصلاحيات وتُسحب، وكيف تُحمى حسابات المسؤولين. ابدأ من المرحلة الأولى أدناه، أو اختر مساراً حسب الدور الذي تستهدفه.'
+                : 'How people sign in, how access is granted and taken away, and how admin accounts are protected. Start at stage one below, or pick a track for the role you want.'}
+            </p>
+            <div className="home-hero__actions anim-rise" style={{'--d': 3} as React.CSSProperties}>
+              <Link className="home-btn home-btn--primary" to="/docs/start-here/">
+                {isAr ? 'اقرأ دليل البداية' : 'Read the Start here guide'}
+              </Link>
+              <Link className="home-btn home-btn--quiet" to="/docs/labs/">
+                {isAr ? 'اذهب مباشرة إلى المختبرات' : 'Go straight to the labs'}
+              </Link>
+            </div>
+          </div>
+          <div className="home-hero__art anim-fade" style={{'--d': 2} as React.CSSProperties}>
+            <IdentityFlow isAr={isAr} />
+          </div>
+        </header>
 
-        {/* Role-Based Learning Tracks */}
-        <section aria-labelledby="tracks-heading">
-          <LearningTrack />
-        </section>
-
-        <section aria-labelledby="path-heading">
-          <h2 id="path-heading" className="home-block-heading">
-            {isAr ? 'المسار التعليمي المقترح' : 'Suggested learning path'}
-          </h2>
-          <p className="home-block-lede">
-            {isAr
-              ? 'تم بناء الأقسام لتتكامل تدريجياً، بحيث يقلل هذا الترتيب الحاجة للرجوع إلى الوراء. التقديرات الزمنية تقريبية للدراسة المسائية الجزئية.'
-              : 'The sections build on each other, so this order minimizes backtracking. The time estimates are rough, based on part-time evening study at a reading-plus-note-taking pace; they are not survey data. Go slower on the protocols section, faster on the vendor section.'}
-          </p>
-          <ol className="home-path">
-            {currentPath.map((step, i) => (
-              <li key={step.to} className="home-path-step">
-                <Link to={step.to}>
-                  {i + 1}. {step.title}
+        <section className="home-block" aria-labelledby="start-heading">
+          <div className="home-block__head">
+            <h2 id="start-heading" className="home-block__title">
+              {isAr ? 'ابدأ من هنا: خمس مراحل' : 'Start here: five stages'}
+            </h2>
+            <p className="home-block__lede">
+              {isAr
+                ? 'كل مرحلة تبني على ما قبلها. المدد تقديرية لدراسة مسائية جزئية، وليست أرقاماً من استطلاع.'
+                : 'Each stage builds on the one before it. Times are rough estimates for part-time evening study, not survey data.'}
+            </p>
+          </div>
+          <ol className="stages">
+            {currentStages.map((stage, i) => (
+              <li key={stage.to} className="stage" style={{'--i': i} as React.CSSProperties}>
+                <Link className="stage__card" to={stage.to}>
+                  <span className="stage__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="stage__time">{stage.time}</span>
+                  <h3 className="stage__title">{stage.title}</h3>
+                  <p className="stage__what">{stage.what}</p>
+                  <span className="stage__action">{stage.action}</span>
                 </Link>
-                <span className="home-path-time">{step.time}</span>
-                <p>{step.why}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section aria-labelledby="map-heading">
-          <h2 id="map-heading" className="home-block-heading">
-            {isAr ? 'خارطة ترابط مواضيع المرجع' : 'How the sections fit together'}
-          </h2>
-          <p className="home-block-lede">
-            {isAr
-              ? 'الأساسيات تدعم كافة المواضيع؛ وقسما البروتوكولات و PAM هما القلب النابض؛ والسيناريوهات والمختبرات تحول ذلك إلى إجابات وحلول دفاعية عملية؛ والمسار المهني هو الثمرة.'
-              : 'Fundamentals feed everything; the protocols and PAM sections are the engine; scenarios and the labs convert that into defensible answers; the career section is where it pays off. The labs run in parallel with the reading and feed the interview answers with evidence.'}
-          </p>
-          <Drawio content={topicMap} />
-          <p className="diagram-caption">
-            {isAr ? (
-              <>
-                خارطة موضوعات الموقع: كيفية اعتماد كل قسم على الأقسام السابقة له. تحميل وتعديل المخطط:{' '}
-                <a href="/diagrams/topic-map.drawio">topic-map.drawio</a>.
-              </>
-            ) : (
-              <>
-                The site topic map: how each section depends on the ones before it. Edit or download this diagram:{' '}
-                <a href="/diagrams/topic-map.drawio">topic-map.drawio</a>.
-              </>
-            )}
-          </p>
+        <section className="home-block home-block--narrow" aria-labelledby="tracks-heading">
+          <LearningTrack />
         </section>
 
-        <section aria-labelledby="video-heading">
-          <h2 id="video-heading" className="home-block-heading">
-            {isAr ? 'الملخص المرئي للمرجع' : 'The series in two minutes'}
-          </h2>
-          <p className="home-block-lede">
-            {isAr
-              ? 'استعراض سردي شامل لتخصص إدارة الهوية والوصول، مستوحى من المخططات الهندسية المعتمدة في الموقع.'
-              : 'A narrated walkthrough of the whole discipline, animated from the same diagrams the site uses. The full series covers protocols, PAM, vendors, scenarios, compliance, labs, and the career track.'}
-          </p>
-          <video
-            className="video-embed"
-            controls
-            preload="none"
-            poster="/videos/part1-poster.png"
-          >
+        <section className="home-block home-block--split" aria-labelledby="map-heading">
+          <div className="home-block__head">
+            <h2 id="map-heading" className="home-block__title">
+              {isAr ? 'كيف ترتبط الأقسام ببعضها' : 'How the sections fit together'}
+            </h2>
+            <p className="home-block__lede">
+              {isAr
+                ? 'الأساسيات تغذي كل شيء، والبروتوكولات و PAM هما المحرك، والمختبرات والسيناريوهات تحول ذلك إلى إجابات يمكنك الدفاع عنها في المقابلة.'
+                : 'The fundamentals feed everything, the protocols and PAM sections do the heavy lifting, and the labs and scenarios turn that into answers you can defend in an interview.'}
+            </p>
+          </div>
+          <div className="home-figure">
+            <Drawio content={topicMap} />
+            <p className="diagram-caption">
+              {isAr ? 'خارطة موضوعات الموقع. تحميل المخطط أو تعديله: ' : 'The site topic map. Download or edit this diagram: '}
+              <a href="/diagrams/topic-map.drawio">topic-map.drawio</a>.
+            </p>
+          </div>
+        </section>
+
+        <section className="home-block home-block--split" aria-labelledby="video-heading">
+          <div className="home-block__head">
+            <h2 id="video-heading" className="home-block__title">
+              {isAr ? 'الفكرة كاملة في دقيقتين' : 'The whole idea in two minutes'}
+            </h2>
+            <p className="home-block__lede">
+              {isAr
+                ? 'شرح مرئي مختصر مبني على مخططات الموقع نفسها.'
+                : 'A short narrated walkthrough, animated from the same diagrams the site uses.'}
+            </p>
+            <Link className="home-arrow-link" to="/docs/videos/">
+              {isAr ? 'شاهد السلسلة كاملة (عشر حلقات)' : 'Watch all ten episodes'}
+            </Link>
+          </div>
+          <video className="video-embed home-video" controls preload="none" poster="/videos/part1-poster.png">
             <source src="/videos/part1-what-is-iam-pam.mp4" type="video/mp4" />
           </video>
-          <p>
-            <Link className="home-inline-link" to="/docs/videos/">
-              {isAr ? 'استعرض السلسلة المرئية كاملة (عشر حلقات)' : 'Watch the ten-episode series'}
-            </Link>
-          </p>
         </section>
 
-        <section aria-labelledby="sections-heading">
-          <h2 id="sections-heading" className="home-block-heading">
-            {isAr ? 'محتويات المرجع' : 'What the site covers'}
-          </h2>
-          <nav className="home-sections" aria-label="Site sections">
+        <section className="home-block" aria-labelledby="sections-heading">
+          <div className="home-block__head">
+            <h2 id="sections-heading" className="home-block__title">
+              {isAr ? 'كل الأقسام' : 'Every section'}
+            </h2>
+          </div>
+          <nav className="home-index" aria-label={isAr ? 'أقسام الموقع' : 'Site sections'}>
             {currentSections.map((section) => (
-              <Link className="home-section" to={section.to} key={section.to}>
-                <h3>{section.title}</h3>
-                <p>{section.desc}</p>
+              <Link className="home-index__item" to={section.to} key={section.to}>
+                <span className="home-index__title">{section.title}</span>
+                <span className="home-index__desc">{section.desc}</span>
               </Link>
             ))}
           </nav>
-        </section>
-
-        <section className="home-career" aria-labelledby="career-heading">
-          <h2 id="career-heading" className="home-block-heading">
-            {isAr ? 'الآفاق والمسار المهني' : 'Where this leads'}
-          </h2>
-          <p>
-            {isAr ? (
-              <>
-                إذا كان هدفك التوظيف والانتقال المهني، ابدأ بـ{' '}
-                <Link to="/docs/careers/">قسم الشهادات والمسار المهني</Link>: معلومات دقيقة ومحدثة عن الاختبارات، ومساري
-                تطور IAM و PAM، وقراءة واقعية لسوق العمل في الخليج ومصر. بعد ذلك، يساعدك{' '}
-                <Link to="/docs/interviews/">قسم التحضير للمقابلات</Link> في صياغة الإجابات بثقة واحترافية.
-              </>
-            ) : (
-              <>
-                If the point is employment, start with the{' '}
-                <Link to="/docs/careers/">certifications and career section</Link>: verified exam facts, the IAM and PAM
-                tracks, and an honest read on the Gulf and Egyptian markets. The{' '}
-                <Link to="/docs/interviews/">interview preparation</Link> section then turns the rest of the site into
-                answers.
-              </>
-            )}
-          </p>
         </section>
       </main>
     </Layout>
