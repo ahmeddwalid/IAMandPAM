@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import remarkQaFold from './src/plugins/remark-qa-fold.mjs';
 
 const config: Config = {
   title: 'IAM & PAM Reference',
@@ -38,6 +39,7 @@ const config: Config = {
         blog: false,
         docs: {
           sidebarPath: './sidebars.ts',
+          beforeDefaultRemarkPlugins: [remarkQaFold],
         },
         theme: {
           customCss: './src/css/custom.css',

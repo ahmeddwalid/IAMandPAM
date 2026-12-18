@@ -2,6 +2,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   learn: [
+    'start-here',
     {
       type: 'category',
       label: 'IAM Fundamentals',

@@ -29,7 +29,7 @@ Instead: warm neutral surfaces (`#f8f6f2`, `#f5f3ef`, `#eae8e4`), matte cards wi
 
 **Color:** no blue/purple as the default accent, no rainbow chart palettes, no single accent at full saturation everywhere. Base: warm neutrals (`#3d352a`, `#5a4f42`, `#7a6e5f`, `#b5aa9a`, `#d5cdc0`). Accent: pick one — deep red `#c0392b`, forest green `#2c7a4a`, or ochre `#b76e2e` — and build a 5–7 shade tonal ramp from it. Charts use a muted sequential or diverging ColorBrewer palette, matched to what the data actually is (see §5 on fabricated data).
 
-**Motion:** only on real interactive elements (hover on things that are actually clickable). No scroll-triggered fade-ins on documentation pages. No hover scale-up. No skeleton loaders for instant content. No confetti.
+**Motion:** the owner asked for smooth animations on 2026-12-18, so short, purposeful motion is allowed: a page settling in when it opens, the home page parts rising in once on load, the looping sign-in drawing in the hero, tab and accordion transitions, and hover feedback on things that are actually clickable (colour, border, shadow, a lift of 1 to 3 px). Keep durations between 150 and 600 ms, except the hero loop. Every animation must stop under `prefers-reduced-motion: reduce` and leave the finished state visible; the guard lives at the end of `custom.css`. Still not allowed: scroll-triggered fade-ins on documentation pages, hover scale-up, skeleton loaders for instant content, confetti.
 
 **Icons:** one consistent set (Lucide or Feather), used only where they add meaning (a lock next to "Authentication," not next to every bullet). No emoji as icons, no sparkle/star for "AI" features, no decorative arrows on buttons that don't navigate anywhere.
 

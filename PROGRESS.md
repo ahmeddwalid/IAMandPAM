@@ -726,3 +726,11 @@ Complete. 114 English docs + 114 Arabic mirrors, 17 labs, 15 protocol pages, 16 
 - `npx docusaurus build` clean for both locales.
 
 Still open from the same review: one "Start here" track for an entry-level IAM admin in place of the two homepage paths, Microsoft Entra ID and Okta labs, and splitting the 2,500 to 3,600 word interview pages.
+
+## Redesign (2026-12-18)
+
+- New home page: a short hero with an animated sign-in drawing (user, identity provider, application), one "Start here" path of five stages, the three role tracks as tabs, the topic map, the intro video, and a compact index of every section. The old "Suggested learning path" and "Where this leads" blocks are gone.
+- New "Start here" page in English and Arabic, first in the sidebar, so the Learn link in the navbar opens it.
+- Interview question banks 01 to 06: each numbered question is now a folded item, with buttons to show or hide all answers (remark plugin `src/plugins/remark-qa-fold.mjs`, component `QaControls`). Pages 07 and 08 have no numbered questions and are unchanged. This replaces splitting the long pages into more URLs.
+- Motion added site wide: page settle on open, link and sidebar colour transitions, theme colour transition, smooth scrolling. All of it switches off under reduced motion. AGENTS.md motion rule updated to match.
+- Still open: Entra ID and Okta labs, Key points boxes on the remaining pages, and the Arabic translation pass listed above.
