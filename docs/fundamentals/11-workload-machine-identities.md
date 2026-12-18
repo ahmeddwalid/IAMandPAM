@@ -10,7 +10,7 @@ import diagram from '!!raw-loader!@site/static/diagrams/machine-workload-identit
 
 # Workload and Machine Identities
 
-In modern enterprise architectures, non-human identities (NHIs) — service accounts, API keys, CI/CD runners, Kubernetes workloads, microservices, and automated scripts — outnumber human identities by a factor of 10 to 45 times. Unlike human employees, workloads do not complete MFA prompts, do not check email for magic links, and operate 24/7.
+In modern enterprise architectures, non-human identities (NHIs), such as service accounts, API keys, CI/CD runners, Kubernetes workloads, microservices, and automated scripts, outnumber human identities by a factor of 10 to 45 times. Unlike human employees, workloads do not complete MFA prompts, do not check email for magic links, and operate 24/7.
 
 When organizations fail to govern machine identities, engineers default to generating long-lived, high-privilege static credentials (such as AWS IAM access keys, static database passwords, or permanent API tokens) and hardcoding them into configuration files, container images, or CI/CD variable vaults. If compromised, these credentials grant attackers indefinite persistent access without triggering traditional user-behavior anomaly alerts.
 

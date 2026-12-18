@@ -13,7 +13,7 @@ Certifications matter differently at different career stages. Early on they subs
 | Certification | Cost (verified 2026-08-18) | Prerequisites | Renewal | Best for |
 |---|---|---|---|---|
 | CompTIA Security+ (SY0-701) | $439 retail from CompTIA; partner vouchers typically $373-$395; academic discounts exist | None formal | Every 3 years via CompTIA CE program (CEUs or renewal exam) | Entry roles, DoD 8140 compliance |
-| Microsoft SC-300 (Identity and Access Administrator Associate) | $165 | None formal; Microsoft recommends Entra and AD DS familiarity | Annual, free via online assessment on Microsoft Learn | IAM administrator roles on the Microsoft stack |
+| Microsoft SC-300 (Identity and Access Administrator Associate) | $165 in the US; Microsoft prices exams by country, for example $83 in Egypt (checked 2026-12-18) | None formal; Microsoft recommends Entra and AD DS familiarity | Annual, free via online assessment on Microsoft Learn | IAM administrator roles on the Microsoft stack |
 | Okta Certified Professional | $250 (retakes $100) | None formal; hands-on Okta experience recommended | Maintenance exam required periodically | IAM engineer roles in Okta shops |
 | SailPoint Certified IdentityIQ Engineer | $400 (includes two attempts) | 1 year of hands-on IdentityIQ experience recommended | Role-based certs expire; check SailPoint's current policy | IdentityIQ implementers and engineers |
 | CyberArk Defender PAM (PAM-DEF) | ~$200 (regional pricing varies) | None formal, but hands-on CyberArk experience is effectively required | Every 2-3 years via recertification | PAM operators and administrators |
@@ -33,7 +33,7 @@ The entry credential for security roles broadly, and the one most often listed a
 
 The identity credential for the Microsoft stack, covering exactly the territory of this site: identity lifecycle, authentication and access management, workload identities, and identity governance, all in Microsoft Entra ID.
 
-- **What it covers** (skills measured as of April 2026): implement and manage user identities (20-25%), implement authentication and access management (25-30%), plan and implement workload identities (20-25%), plan and automate identity governance (20-25%).
+- **What it covers** (skills measured as of the 28 October 2026 update): implement and manage user identities (20-25%), implement authentication and access management (25-30%), plan and implement workload identities (20-25%), plan and implement identity governance (20-25%).
 - **Difficulty**: moderate. It assumes working familiarity with Entra ID, PowerShell, and AD DS; candidates without any Azure experience typically start with SC-900.
 - **Who asks for it**: Identity and Access Administrator, IAM analyst, and security administrator roles in Microsoft-centric companies, which covers a large share of the market.
 - **Study notes**: the exam is 100 minutes, 40-60 questions, pass mark 700/1000. Microsoft's free practice assessment is a fair preview of the question style.

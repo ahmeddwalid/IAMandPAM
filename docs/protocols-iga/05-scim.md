@@ -7,6 +7,15 @@ description: "System for Cross-domain Identity Management: the provisioning prot
 
 System for Cross-domain Identity Management (SCIM) is the provisioning protocol: the mechanism that creates, updates, and deactivates user records in applications automatically, instead of by a human clicking through an admin panel. Every page on this site that mentions automation in the [identity lifecycle](../fundamentals/03-identity-lifecycle.md) is implicitly about SCIM, because SCIM is how joiner, mover, and leaver events actually reach the applications.
 
+:::tip[Key points]
+
+- SCIM is a REST and JSON standard for creating, updating and disabling accounts in applications automatically.
+- The identity system is the SCIM client; the application is the SCIM server.
+- It is how joiner, mover and leaver events reach applications without manual admin work.
+- Deprovisioning (setting active to false or deleting the user) is the part that matters most for security.
+
+:::
+
 ## Why provisioning needs a protocol
 
 Without SCIM, every application integration is custom: the IdP or IGA product vendors a connector for each target, each with its own quirks, and the connector estate is where provisioning quality silently rots. With SCIM, the target application exposes a standard API, and the identity system speaks one protocol to everything that supports it.

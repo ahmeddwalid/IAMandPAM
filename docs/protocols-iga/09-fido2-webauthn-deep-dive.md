@@ -8,7 +8,7 @@ import KnowledgeCheck from '@site/src/components/KnowledgeCheck';
 
 # FIDO2 and WebAuthn Deep Dive
 
-Traditional Multi-Factor Authentication (MFA) — including SMS codes, email one-time links, TOTP authenticator apps (RFC 6238), and mobile push notifications — fails catastrophically against modern **Adversary-in-the-Middle (AiTM)** phishing attacks. Reverse-proxy tools like Evilginx transparently proxy authentication traffic between the victim and the legitimate Identity Provider (IdP), intercepting the victim's credentials and the issued session cookies in real time.
+Traditional Multi-Factor Authentication (MFA), including SMS codes, email one-time links, TOTP authenticator apps (RFC 6238), and mobile push notifications, fails catastrophically against modern **Adversary-in-the-Middle (AiTM)** phishing attacks. Reverse-proxy tools like Evilginx transparently proxy authentication traffic between the victim and the legitimate Identity Provider (IdP), intercepting the victim's credentials and the issued session cookies in real time.
 
 **FIDO2** is the only industry authentication standard designed from first cryptographic principles to be fundamentally immune to phishing, credential theft, and replay attacks.
 

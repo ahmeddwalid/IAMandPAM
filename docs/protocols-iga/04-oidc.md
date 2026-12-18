@@ -7,6 +7,15 @@ description: "OIDC: the identity layer on OAuth 2.0. ID tokens, discovery, UserI
 
 OpenID Connect (OIDC) is the identity layer built on top of OAuth 2.0. OAuth 2.0 moves tokens for delegated authorization; OIDC adds a signed ID token that carries identity claims, plus the machinery to discover and validate it. Where SAML is the enterprise SSO standard, OIDC is the modern one: it is what most cloud-native apps, mobile apps, and API-first stacks use for login.
 
+:::tip[Key points]
+
+- OIDC adds sign-in on top of OAuth 2.0 by issuing a signed ID token (a JWT) about the user.
+- The ID token is for the client app; the access token is for the API. Do not mix them up.
+- Discovery (/.well-known/openid-configuration) tells apps where every endpoint and signing key is.
+- Apps must validate the ID token: signature, issuer, audience, expiry and nonce.
+
+:::
+
 ## OIDC is OAuth with identity on top
 
 The relationship is deliberately layered: everything OIDC does for the login flow is an OAuth 2.0 flow, with additional identity artifacts on top.

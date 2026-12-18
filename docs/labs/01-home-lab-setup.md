@@ -21,7 +21,7 @@ Before any interesting identity work, you need the three pieces every later lab 
 - VirtualBox installed, with the Extension Pack for RDP support.
 - Docker Desktop installed and running.
 - Windows Server 2022 Evaluation ISO downloaded from Microsoft's evaluation center (free registration). The ISO is roughly 5 GB, so start the download early.
-- Keycloak: the fastest path is `quay.io/keycloak/keycloak:latest`. No separate download needed; Docker pulls it.
+- Keycloak: the fastest path is `quay.io/keycloak/keycloak:26.8.3`. No separate download needed; Docker pulls it. The labs pin version 26.8.3 so the steps keep matching the screens; check the Keycloak release notes before moving to a newer tag.
 
 ## Step 1 - Create the DC1 virtual machine
 
@@ -73,7 +73,7 @@ On the host:
 docker run -d --name keycloak -p 8080:8080 \
   -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=admin \
   -e KC_HOSTNAME=localhost \
-  quay.io/keycloak/keycloak:latest start-dev
+  quay.io/keycloak/keycloak:26.8.3 start-dev
 ```
 
 `start-dev` runs in development mode with no TLS, which is fine for a laptop lab. Wait for the log line that says the server started, then open `http://localhost:8080` and log in to the admin console with `admin` / `admin`.

@@ -715,3 +715,14 @@ Complete. 114 English docs + 114 Arabic mirrors, 17 labs, 15 protocol pages, 16 
 - 307 absolute `/docs/...` links inside the Arabic pages point at English routes. They should become relative `.md` links, which Docusaurus resolves per locale.
 - The sequence diagrams added in this phase are written in Arabic on the Arabic pages, so those six pages are now partly translated even where the body is still English.
 - Proposed order for the translation pass: fundamentals, protocols-iga, pam-core, scenarios, labs, vendors, interviews, careers, reference, code-samples. Each page also gets its absolute links converted as it is rewritten.
+
+## Readability and accuracy pass (2026-12-18)
+
+- Sidebar categories now start collapsed, and `autoCollapseCategories` closes the others when one opens, so a first visit shows about 14 section names instead of about 130 links.
+- Added a "Key points" tip box (English and Arabic) to the top of six core pages: What is IAM, LDAP, SAML, OAuth 2.0, OIDC, SCIM. The same pattern can be rolled out to the remaining pages.
+- Certifications: SC-300 price now notes regional pricing ($165 US, $83 Egypt, checked 2026-12-18) and the skills outline follows the 28 October 2026 exam update.
+- Labs 01 and 11 pin `quay.io/keycloak/keycloak:26.8.3` instead of `latest`.
+- Removed the remaining em dashes from docs and the Arabic mirror; reworded homepage and learning-track copy in plainer language.
+- `npx docusaurus build` clean for both locales.
+
+Still open from the same review: one "Start here" track for an entry-level IAM admin in place of the two homepage paths, Microsoft Entra ID and Okta labs, and splitting the 2,500 to 3,600 word interview pages.
