@@ -7,6 +7,15 @@ description: "Lightweight Directory Access Protocol: the directory protocol behi
 
 Lightweight Directory Access Protocol (LDAP) is the protocol for reading and searching directory services: the structured stores that hold identities, groups, and their attributes. It is the oldest protocol in the IAM stack and still the backbone of enterprise identity, because the two dominant directory implementations, Microsoft Active Directory (AD DS) and OpenLDAP, both speak it.
 
+:::tip[Key points]
+
+- LDAP is the protocol for reading and searching a directory, such as Active Directory or OpenLDAP.
+- Every entry has a distinguished name (DN) that shows its place in the directory tree.
+- Applications bind (sign in) to the directory, then search for users and groups.
+- Always use LDAPS or StartTLS: a plain LDAP bind sends the password in clear text.
+
+:::
+
 ## What a directory is
 
 A directory is a database optimized for reads: many lookups, few writes, with a hierarchical, attribute-based model. Unlike a relational database, entries are not rows in tables. An entry is a set of attributes (uid, mail, department) identified by a distinguished name (DN) that encodes its position in the tree. The tree structure is the directory information tree (DIT).

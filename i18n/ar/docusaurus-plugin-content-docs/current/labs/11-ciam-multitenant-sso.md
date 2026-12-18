@@ -43,7 +43,7 @@ docker run -d --name keycloak-ciam \
   -p 8080:8080 \
   -e KEYCLOAK_ADMIN=admin \
   -e KEYCLOAK_ADMIN_PASSWORD=AdminPassword123! \
-  quay.io/keycloak/keycloak:latest start-dev
+  quay.io/keycloak/keycloak:26.8.3 start-dev
 ```
 
 ## الخطوة 2 - إنشاء نطاق SaaS وعميل التطبيق

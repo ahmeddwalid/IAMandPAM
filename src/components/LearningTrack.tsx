@@ -184,7 +184,7 @@ export default function LearningTrack() {
           marginBottom: '0.5rem',
         }}
       >
-        Structured Curricula
+        Reading tracks
       </div>
       <h3
         style={{
@@ -194,11 +194,11 @@ export default function LearningTrack() {
           color: 'var(--ink-1)',
         }}
       >
-        Select a Role-Based Learning Pathway
+        Pick the role you are working toward
       </h3>
       <p style={{ margin: '0 0 1.25rem', fontSize: '0.925rem', color: 'var(--ink-2)', lineHeight: 1.55 }}>
-        Choose a curated progression tailored to specific industry roles. Each track organizes core reading, architectural
-        diagrams, hands-on labs, and interview question banks in optimal pedagogical sequence.
+        Each track lists the pages, diagrams, labs, and interview questions for one role, in the order that builds on
+        itself.
       </p>
 
       {/* Track Selection Tabs */}

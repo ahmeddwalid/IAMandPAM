@@ -9,10 +9,10 @@ Ready-to-use code samples for common IAM and PAM tasks. Each sample includes wha
 
 ## In this section
 
-- **[PowerShell](powershell.md)** — AD user management, group management, GPO queries, and PAM session analysis
-- **[Python](python.md)** — SCIM client, AWS IAM policy analyzer, Azure AD Graph API, and certificate validation
-- **[Bash](bash.md)** — LDAP queries, Kerberos ticket inspection, certificate generation, and Vault CLI
-- **[Terraform](terraform.md)** — AWS IAM roles, Azure AD app registrations, and GCP service accounts
+- **[PowerShell](powershell.md)**: AD user management, group management, GPO queries, and PAM session analysis
+- **[Python](python.md)**: SCIM client, AWS IAM policy analyzer, Azure AD Graph API, and certificate validation
+- **[Bash](bash.md)**: LDAP queries, Kerberos ticket inspection, certificate generation, and Vault CLI
+- **[Terraform](terraform.md)**: AWS IAM roles, Azure AD app registrations, and GCP service accounts
 
 ## How to use this section
 

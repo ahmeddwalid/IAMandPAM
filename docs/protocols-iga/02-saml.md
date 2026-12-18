@@ -7,6 +7,15 @@ description: "Security Assertion Markup Language: the SSO protocol for enterpris
 
 Security Assertion Markup Language (SAML) is the SSO protocol of the enterprise: it is how a user logs in once at a central identity provider and gets into applications without presenting credentials again. It is XML-based, predates OIDC, and remains the default integration protocol for SaaS applications and government/education federations.
 
+:::tip[Key points]
+
+- SAML lets a user sign in once at an identity provider (IdP) and reach many applications (service providers, SPs).
+- The IdP sends a signed XML assertion through the user's browser to the SP.
+- Trust is set up in advance by exchanging metadata: certificates and endpoint URLs.
+- Most SAML problems come from clock skew, a wrong audience or ACS URL, or an expired signing certificate.
+
+:::
+
 ## The model: SP and IdP
 
 SAML has two roles:

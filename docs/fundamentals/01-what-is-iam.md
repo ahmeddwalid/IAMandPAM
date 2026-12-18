@@ -7,6 +7,15 @@ description: "Identity and Access Management defined: what it covers, why organi
 
 Identity and Access Management (IAM) is the discipline of managing who can access what, under what conditions, and proving that the answer stays correct over time. It covers two connected halves: identity (the digital representation of a person, device, or service) and access (the permissions that identity holds).
 
+:::tip[Key points]
+
+- IAM answers one question: who can access what, under which conditions, and can you prove it later.
+- It has two halves: identity (who or what you are) and access (what that identity is allowed to do).
+- Most IAM work is lifecycle work: giving access when someone joins, changing it when they move, and removing it when they leave.
+- Protocols such as SAML, OIDC, LDAP and SCIM are how IAM decisions reach real applications.
+
+:::
+
 This section of the site covers the fundamentals: what IAM is, the AAA model, the identity lifecycle, the principles of least privilege and zero trust, and the two core mechanisms of authentication and authorization. Later sections build on these concepts with the protocols that implement them (SAML, OAuth, OIDC, LDAP, SCIM) and the operational layer of PAM.
 
 ## What IAM manages

@@ -7,6 +7,15 @@ description: "The authorization framework behind modern delegated access: grants
 
 OAuth 2.0 is the authorization framework that lets an application obtain limited access to a user's data on another service, without the user handing that application their password. It is not an authentication protocol: it issues *access* tokens, not proof of identity. The identity layer on top of it is [OpenID Connect](04-oidc.md).
 
+:::tip[Key points]
+
+- OAuth 2.0 is for authorization: it gives an app limited access to an API without the user's password.
+- It issues access tokens with scopes; it does not prove who the user is. That is OpenID Connect's job.
+- The authorization code grant with PKCE is the right choice for almost every app today.
+- The implicit grant and the password grant are no longer recommended.
+
+:::
+
 ## The cast
 
 | Role | What it is |

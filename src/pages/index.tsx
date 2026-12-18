@@ -215,7 +215,7 @@ export default function Home() {
           <p className="home-lede">
             {isAr
               ? 'دليل مرجعي وهندسي شامل في إدارة الهوية والوصول، مكتوب بأسلوب تطبيقي مباشر بعيداً عن العموميات: الأساسيات، البروتوكولات، الوصول المميّز، منظومة الموردين، استكشاف الأخطاء، المقابلات المهنية، الشهادات الاحترافية، والمختبرات العملية.'
-              : 'A working reference on identity and access management, written out in full rather than skimmed: the fundamentals, the protocols, privileged access, the vendor landscape, real-world troubleshooting, interview preparation, certifications, and hands-on labs. Built as a learning system, so every page assumes the reader is a practitioner or a candidate, not a browser.'}
+              : 'A practical reference on identity and access management: the fundamentals, the protocols, privileged access, the vendors, troubleshooting, interview preparation, certifications, and hands-on labs. Start with the fundamentals if you are new, or jump to the labs if you want to build something today.'}
           </p>
         </div>
 

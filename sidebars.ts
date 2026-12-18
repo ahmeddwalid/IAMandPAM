@@ -6,7 +6,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'IAM Fundamentals',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'fundamentals/index'},
       items: [
         'fundamentals/what-is-iam',
@@ -31,7 +31,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Identity Protocols & IGA',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'protocols-iga/index'},
       items: [
         'protocols-iga/ldap',
@@ -55,7 +55,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'PAM Core',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'pam-core/index'},
       items: [
         'pam-core/what-is-pam',
@@ -80,7 +80,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Vendor Landscape',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'vendors/index'},
       items: [
         'vendors/major-vendors',
@@ -98,14 +98,14 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Scenarios & Troubleshooting',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'scenarios/index'},
       items: [
         {
           type: 'category',
           label: 'Scenarios',
           collapsible: true,
-          collapsed: false,
+          collapsed: true,
           items: [
             'scenarios/onboarding',
             'scenarios/role-change',
@@ -125,7 +125,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'Troubleshooting',
           collapsible: true,
-          collapsed: false,
+          collapsed: true,
           items: [
             'scenarios/troubleshooting-ldap',
             'scenarios/troubleshooting-certificates',
@@ -140,7 +140,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'Incident Response',
           collapsible: true,
-          collapsed: false,
+          collapsed: true,
           items: [
             'scenarios/incident-compromised-privileged-account',
             'scenarios/incident-insider-threat-session-review',
@@ -153,7 +153,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Interview Preparation',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'interviews/index'},
       items: [
         'interviews/conceptual-questions',
@@ -170,7 +170,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Certifications & Career',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'careers/index'},
       items: [
         'careers/certifications',
@@ -184,7 +184,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Hands-On Labs & Projects',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'labs/index'},
       items: [
         {type: 'doc', id: 'labs/home-lab-setup', label: '1. Home Lab Setup'},
@@ -210,7 +210,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Video Series',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'videos/index'},
       items: [],
     },
@@ -218,7 +218,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Code Samples',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'code-samples/index'},
       items: [
         'code-samples/powershell',
@@ -231,7 +231,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Reference',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'reference/index'},
       items: [
         'reference/glossary',
