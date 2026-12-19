@@ -1,0 +1,49 @@
+The A-A-A model.
+
+Every access decision, in almost any secure system, follows the same three steps. Authentication. Authorization. And accounting. That's the A-A-A model.
+
+[pause]
+
+Step one. Authentication. Proving who you are.
+
+You present something, and the system checks it against what it holds for you. There are three classic kinds of proof. Something you know, like a password or a PIN. Something you have, like your phone or a security key. And something you are, like your fingerprint or your face.
+
+Now here's a trap people fall into. Authentication proves identity, not permission. "This is Mounir" is one claim. "Mounir may read the payroll files" is a completely different one. And mixing those two up is a classic failure.
+
+[pause]
+
+Step two. Authorization. Deciding what you may do.
+
+This is a decision made against policy, usually through roles or attributes. Three things are worth remembering about it.
+
+It happens after authentication. Anonymous users are denied by default.
+
+It can be revoked and reviewed. You can remove access without touching the identity.
+
+And it's enforced on every request, not just once at login. So if a grant is removed, a session that started with that access loses it.
+
+Put simply, authorization without authentication is meaningless, because the system doesn't know who to check. And authentication without authorization is a standing risk, because anyone who signs in could do anything.
+
+[pause]
+
+Step three. Accounting. Recording what was done.
+
+This is the audit trail. Who accessed what, when, from where, and what happened. Three groups depend on it. Security teams, who spot strange activity, like a finance user signing in at three in the morning from abroad. Auditors, who need proof that your controls actually worked. And operations, who use it for licences, reviews, and troubleshooting.
+
+But logs are only as good as their integrity. If the attacker can edit them, they're not evidence. That's why mature teams send security logs to a central store that can't be quietly changed.
+
+[pause]
+
+Let's see all three together. A nurse opens a patient record system.
+
+She presents her smart card and PIN. That's authentication, something she has plus something she knows.
+
+The system checks her role, clinical nursing, and lets her read records for her own ward's patients. That's authorization.
+
+And the access, the record, the time, and the terminal are all written to the audit trail. That's accounting.
+
+[pause]
+
+Why keep them separate? Because each one fails differently, and needs a different fix. Weak authentication needs stronger proof, like M-F-A. Weak authorization needs better policy design, like least privilege and reviews. Weak accounting needs protected, central logs.
+
+And here's the interesting part. Most {IAM} incidents trace back to authorization or accounting, not to the sign-in itself. So strong teams work on all three.

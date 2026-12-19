@@ -14,7 +14,7 @@ const BUILD_DIR = 'build';
 const DEFAULT_LOCALE = 'en';
 // Directories under static/ whose copies are safe to drop when unreferenced.
 // 'img' is deliberately absent: translated pages reference /ar/img/... directly.
-const CANDIDATES = ['videos', 'diagrams', 'lib'];
+const CANDIDATES = ['videos', 'diagrams', 'lib', 'audio'];
 
 function directorySize(dir) {
   if (!existsSync(dir)) return 0;

@@ -1,0 +1,45 @@
+What is {IAM}?
+
+Identity and access management, or {IAM}, is about one question. Who can access what, under which conditions? And can you prove it later?
+
+That last part matters more than people think. It's not enough to get access right once. You have to keep it right, and be able to show it.
+
+[pause]
+
+{IAM} has two halves. Identity, which is who or what you are. A person, a device, or a piece of software. And access, which is what that identity is allowed to do.
+
+Let's meet the objects you'll work with every day.
+
+An identity is the unique digital record for someone. An account is a record on one specific system, like the same person's account on the file server. Attributes are facts about them, like department, or location. An entitlement is a single permission, such as "can approve travel expenses". And a group, or a role, is a named bundle of entitlements, like finance managers.
+
+[pause]
+
+Here's the real problem {IAM} exists to solve. The same person usually has many accounts, across many systems. And without a central view, access piles up quietly. Every system has its own admin, its own records, and its own idea of who that person is.
+
+[pause]
+
+So why do organisations bother? A few reasons, and they support each other.
+
+People get the access their work needs, and no more.
+
+Every grant and every change can be traced to a person, a system, and a time. In banking or health care, that's the law.
+
+Fewer standing privileges, faster removal, and stronger sign-in all shrink what an attacker gains from one stolen password.
+
+Joining, moving, and leaving run through repeatable processes, instead of ad hoc requests to admins.
+
+And when auditors ask for proof, the evidence is already there, instead of a last-minute scramble.
+
+[pause]
+
+Where does {IAM} sit? It's not one product. It's a set of capabilities, delivered by directories like Active Directory, identity providers like Okta, Keycloak, or Entra I-D, and governance tools. Protocols tie them all together.
+
+Authentication answers, who is this? Authorization answers, what may they do? Lifecycle processes keep both answers current. Governance checks that access still matches the business need. And PAM protects the small set of accounts that can change the system itself.
+
+A simple way to hold it in your head. {IAM} looks after everyone's everyday access. PAM looks after the dangerous few.
+
+[pause]
+
+And finally, what {IAM} is not. It's not just single sign-on. It's not just a directory. And it's not a one-time project. Identity data goes stale all the time, so the real work is keeping it right.
+
+Next up, the A-A-A model.

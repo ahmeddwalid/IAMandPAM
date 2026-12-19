@@ -734,3 +734,11 @@ Still open from the same review: one "Start here" track for an entry-level IAM a
 - Interview question banks 01 to 06: each numbered question is now a folded item, with buttons to show or hide all answers (remark plugin `src/plugins/remark-qa-fold.mjs`, component `QaControls`). Pages 07 and 08 have no numbered questions and are unchanged. This replaces splitting the long pages into more URLs.
 - Motion added site wide: page settle on open, link and sidebar colour transitions, theme colour transition, smooth scrolling. All of it switches off under reduced motion. AGENTS.md motion rule updated to match.
 - Still open: Entra ID and Okta labs, Key points boxes on the remaining pages, and the Arabic translation pass listed above.
+
+## Narration (2026-12-19)
+
+- Added a "Listen to this page" player to 13 pages: Start here, What is IAM, The AAA model, Authentication, Authorization, LDAP, Kerberos, SAML, OAuth 2.0, OpenID Connect, SCIM, What is PAM, and Just-in-time access.
+- Each recording is a script rewritten for listening (not the page read word for word), voiced with Kokoro, a free open-source text-to-speech model, voice af_heart, 64 kbps mono MP3 in `static/audio/narration/`.
+- The player is added by wrapping `DocItem/Content`; which pages get it is set in `src/data/narration.ts` by doc id, so the Arabic pages show the same player. The recordings are in English, and the Arabic label says so. Kokoro has no Arabic voice.
+- `scripts/prune-locale-static.mjs` now also drops the duplicated `audio` folder from the Arabic build.
+- The scripts and the recording tool are in `narration/` (see its README) so a page can be re-recorded or added later.

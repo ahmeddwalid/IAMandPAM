@@ -1,0 +1,57 @@
+OpenID Connect.
+
+OpenID Connect, or O-I-D-C, is the identity layer built on top of OAuth two. OAuth moves tokens, so apps can act on your behalf. O-I-D-C adds one important thing on top. A signed I-D token that says who you are. Where SAML is the enterprise standard, O-I-D-C is the modern one. It's what most cloud apps, mobile apps, and A-P-I-first systems use for sign-in.
+
+[pause]
+
+Picture it as two layers, like the diagram. At the bottom, OAuth two, unchanged, doing authorization. On top, O-I-D-C adds three things. The I-D token. A user info endpoint. And discovery.
+
+[pause]
+
+Let's talk about the I-D token, because it's the heart of everything. It's a signed J-W-T, issued by the identity provider to the app, and it carries claims.
+
+"Sub" is a stable I-D for you. Never use the email for this, because emails change.
+
+"I-S-S" is the issuer, the identity provider that made the token.
+
+"Aud" is the audience, the app it was made for.
+
+Then there's a validity window, when it was issued and when it expires.
+
+A nonss, which protects against replay.
+
+And identity details, like your name, email, or groups.
+
+The app checks the signature, the issuer, the audience, the expiry, and the nonss. Once all that passes, it has an identity it can trust, without another network call.
+
+[pause]
+
+Now let's follow a sign-in.
+
+The app sends you to the identity provider, asking for the open I-D scope, with a nonss, and a pixie challenge.
+
+You sign in there.
+
+You come back to the app with a short-lived code.
+
+The app swaps that code for tokens, server to server, proving it with the pixie verifier.
+
+It gets back an I-D token, and an access token.
+
+It validates the I-D token, using the identity provider's published keys.
+
+And later, when it calls an A-P-I, it sends the access token. Not the I-D token.
+
+[pause]
+
+That last point is the one people get wrong. Let me say it plainly. The I-D token is for the app. The access token is for the A-P-I. An A-P-I that accepts an I-D token is accepting something that was never meant for it.
+
+[pause]
+
+Discovery is a quiet hero here. The app fetches one well-known address from the issuer, and gets back every endpoint, plus the signing keys. So the whole trust relationship can be set up from the issuer's U-R-L alone. And when keys rotate, the identity provider simply publishes the new set. That's why O-I-D-C integrations rarely break on rotation day, the way SAML ones do.
+
+[pause]
+
+So when should you choose it? For new integrations, most teams pick O-I-D-C when both are available. Simpler JSON, easier validation, and a natural fit for A-P-Is and single-page apps. SAML stays where the ecosystem expects it. And both happily live in the same identity provider.
+
+The discipline is the same everywhere. Short token lifetimes. Exact redirect address checks. Rotating refresh tokens. And scopes that say what they mean.

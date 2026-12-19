@@ -1,0 +1,51 @@
+Authentication.
+
+Authentication is how a system makes sure you really are who you say you are. On this page, we'll look at why passwords aren't enough, how M-F-A and passwordless sign-in fix that, and how single sign-on gathers it all into one well-protected place.
+
+[pause]
+
+Let's start with the password. Passwords are everywhere, because they're cheap and everyone understands them. But they fail in some very predictable ways.
+
+People reuse them. So a breach at one website hands attackers a password that works somewhere else. That's why credential stuffing works.
+
+People get phished. A password is something you'll type into anything that looks like the right site. The user leaks it, willingly, to the attacker.
+
+People choose guessable ones. Even forced complexity produces patterns that attackers can model.
+
+So the answer isn't a better password. It's to stop relying on one secret at all.
+
+[pause]
+
+That's what multi-factor authentication does. M-F-A asks for proof from two or more different kinds. Something you know, something you have, something you are. The point isn't that any single factor is perfect. It's that an attacker who steals one still doesn't have the others. A phished password is worthless without your phone, or your security key.
+
+But not all second factors are equal.
+
+Text message codes are weak. They can be intercepted, or stolen with a SIM swap.
+
+Authenticator app codes are good, but a phishing page can still grab the current code.
+
+Push approvals are convenient, but people get tired and just tap yes. Number matching helps with that.
+
+And hardware security keys are strong. They only answer to the real website, so phishing simply doesn't work against them.
+
+A sensible minimum is M-F-A on everything reachable from the internet, and phishing-resistant methods on all admin access.
+
+[pause]
+
+Now, passwordless. This removes the shared secret completely. The standard is FIDO two, also called Web Auth N. Your device holds a private key. The website holds the matching public key. And signing in becomes a quick cryptographic challenge and response. There's nothing to type, nothing to leak, and nothing to replay. And because the proof is tied to the exact website, phishing fails by design.
+
+Passkeys are the friendly version of this. You unlock your device with a PIN or your face, and the device signs you in to the site.
+
+[pause]
+
+And finally, single sign-on. With S-S-O, you sign in once at a central identity provider, and it vouches for you to each app, using protocols like SAML or O-I-D-C.
+
+What do you gain? Fewer passwords. One place to enforce M-F-A and device checks. And one switch to turn off everything when someone leaves.
+
+What does it cost? Concentration. The identity provider becomes the most valuable target in the company. One stolen session there is a session to everything. So it needs the strongest sign-in you have, and short session lifetimes.
+
+[pause]
+
+So the strategy looks like this. Get rid of weak factors. Push passkeys and security keys for admins. Use S-S-O, and protect the identity provider hardest. And keep a safe way to recover accounts that doesn't weaken the main path.
+
+Authentication only tells you who's asking. What they're allowed to do is authorization, and that's the next page.

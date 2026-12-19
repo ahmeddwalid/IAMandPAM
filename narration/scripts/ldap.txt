@@ -1,0 +1,49 @@
+LDAP. Or as most people say it, el-dap.
+
+LDAP is the protocol for reading and searching a directory. That's the store that holds people, groups, and their details. It's the oldest protocol in the {IAM} stack, and it's still the backbone of enterprise identity, because Active Directory and OpenLDAP both speak it.
+
+[pause]
+
+So what's a directory? It's a database built for reading. Lots of lookups, not many writes. But it isn't made of tables. It's a tree.
+
+Each entry is a set of attributes, like user I-D, email, and department. And each entry has a distinguished name, or D-N, which spells out exactly where it sits in the tree. From the domain at the top, down through organizational units, to the entry itself. Look at the diagram, and you'll see the path becomes the name.
+
+[pause]
+
+Everything a client does with LDAP is one of a small set of operations. Bind, which means signing in to the directory. Search, which finds entries. Compare. Add, modify, and delete. And a few extensions, the most important being StartTLS, which upgrades a plain connection to an encrypted one.
+
+[pause]
+
+Here's how almost every application actually uses it. Let's walk through it.
+
+The app connects, and switches to encryption.
+
+It binds with its own service account.
+
+It searches for the user who's trying to sign in, and finds their D-N.
+
+Then it binds again, this time as that user, with the password they just typed.
+
+If that second bind works, that's the proof. The directory never sends the stored password back to compare.
+
+And that explains something you'll see in support tickets. A failed login shows up as a bind failure, not "user not found". Error forty-nine, with sub-code five-two-E, is the classic one. It means wrong password.
+
+[pause]
+
+In the bigger picture, LDAP plays a few roles. It's the user store, the source of truth for who people are. It's an authentication source, though modern {IAM} treats that as a fallback, because the app has to see the user's password. Its groups feed authorization in applications. So messy groups in the directory mean messy access everywhere. And it holds the service accounts everything else depends on.
+
+[pause]
+
+Now, security. Four habits.
+
+Always encrypt. Plain LDAP sends passwords in clear text. Use LDAPS on port six-three-six, or StartTLS. A clear-text bind is a finding in every penetration test.
+
+Prefer stronger bind methods where you can, like Kur-burr-oss, so no reusable password crosses the network at all.
+
+Make sure lockout and failed-bind logging are on. Otherwise the directory becomes an easy target for password guessing.
+
+And restrict searches. Least privilege applies to reading the directory too.
+
+[pause]
+
+Last thing. LDAP is a directory protocol, not a single sign-on protocol. It answers, is this password valid, and what attributes does this person have. It doesn't hand out sessions to apps. That's why modern designs keep the directory as the store, and put SAML or O-I-D-C in front of it. And SAML is next.

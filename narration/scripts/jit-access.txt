@@ -1,0 +1,57 @@
+Just-in-time access.
+
+Just-in-time access, or J-I-T, means giving privilege only when a task needs it, for the shortest useful window, and then taking it back automatically. It changes the question. Instead of asking, who has admin rights? You ask, who has admin rights right now? And the answer should be as small as possible.
+
+[pause]
+
+The workflow has six steps. Let's walk through them, the way the diagram shows.
+
+One. Request. The person asks for privileged access, and gives three things. The ticket or reason. The scope, meaning what exactly they need. And how long. If a request can't name a task and a scope, it should be denied.
+
+Two. Approve. A manager, the security team, or an automatic risk rule decides. Good programs route by risk. Low-risk requests can be approved by policy. High-risk ones need a human. And the approval is logged, with both names.
+
+Three. Grant. The system issues the access. That might be a temporary group membership, a time-boxed role activation, or a temporary credential. The window is minutes to hours, and policy sets a maximum.
+
+Four. Use. The person does the task through a brokered, monitored session. It's tied to them, and it's recorded.
+
+Five. Revoke. The grant expires when the window ends, or earlier if the task is done. And here's the part most teams skip. The revocation has to be verified. The system must read back and confirm the access is really gone. A removal that's logged but never checked is just a standing grant in disguise.
+
+Six. Audit. The whole cycle is logged. Request, approval, grant, use, and revocation. That trail is what you hand to auditors.
+
+[pause]
+
+In practice, just-in-time comes in four shapes.
+
+Temporary group membership. You're added to a privileged group for the window, then removed.
+
+Time-boxed role activation, like Entra P-I-M. The role is eligible, and you switch it on for a while.
+
+Brokered sessions, where the privilege lives only inside the recorded session, and dies with it.
+
+And credential check-out, where the vault lends you a password for the window, then changes it when you hand it back.
+
+Different shapes, same rule. The access has a lifetime, and that lifetime ends without anyone having to remember.
+
+[pause]
+
+Why is this better than standing privilege? Three reasons.
+
+A standing grant can be attacked around the clock. A just-in-time grant exists for minutes. An attacker who takes over an admin's identity gets nothing, unless they request access. And that request is exactly what your monitoring is watching for.
+
+Every use leaves a paper trail, automatically.
+
+And even if something does go wrong, the damage is limited to a window, measured in hours, not forever.
+
+[pause]
+
+But it only works with discipline. Four common failures.
+
+Rubber-stamp approvals. If everything is approved automatically, the workflow is just theatre.
+
+Windows that are too generous. "I might need it all day" creates grants that outlive the task.
+
+Revocations that are never checked.
+
+And side doors. If a local admin account still works directly, it sits right next to your lovely just-in-time workflow, as a permanent back door. Every privileged path has to go through it.
+
+Get those right, and just-in-time becomes the heart of a zero-trust approach to privileged access.
