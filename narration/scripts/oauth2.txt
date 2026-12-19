@@ -1,0 +1,65 @@
+OAuth two.
+
+OAuth two is the framework that lets an app get limited access to your data on another service, without you ever handing that app your password. And here's the first thing to lock in. It's about authorization. It gives out access tokens, not proof of who you are. The identity part comes later, with OpenID Connect.
+
+[pause]
+
+Let's meet the cast. There are four roles.
+
+The resource owner. That's you, the person who owns the data.
+
+The client. That's the app asking for access.
+
+The authorization server. It hands out tokens. In {IAM} terms, it's usually your identity provider.
+
+And the resource server. That's the A-P-I holding the data, and it checks the token.
+
+The big promise is this. The client never sees your password. It gets a token with a scope instead. A scope is a named, limited set of permissions, like "read calendar". Your consent, plus that scope, decide exactly how far the token can reach.
+
+[pause]
+
+There are a few ways to get a token, called grants. Which one you use depends on who can keep a secret, and whether a person is involved.
+
+The authorization code grant is the workhorse. You sign in at the authorization server, the app gets a short-lived code, and swaps it for tokens.
+
+Authorization code with pixie is the same flow, plus a proof key. The app makes a random secret, sends only its hash at the start, and proves it has the real secret when it swaps the code. That makes a stolen code useless. And today, pixie is recommended for every kind of app.
+
+Client credentials is for machine to machine. No user at all. The app proves itself with its own secret or certificate.
+
+And the device flow is for T-Vs and command-line tools. You approve on another device, by typing a short code.
+
+The implicit grant and the password grant? They're no longer recommended. If you see them, that's a red flag.
+
+[pause]
+
+Every step of the code flow carries a control, and these come up in interviews.
+
+The state value ties the response to your browser session, so an attacker can't slip their own code in.
+
+The redirect address must match exactly. A wildcard turns the code into a gift for attackers.
+
+The code is short-lived, and can be used only once.
+
+And the A-P-I must check the audience, so a token minted for one A-P-I can't be replayed against another. Only the A-P-I itself can do that check.
+
+[pause]
+
+Now, tokens. Access tokens are short-lived, minutes to an hour, and they go to the A-P-I. Refresh tokens live much longer, and they're used only to get new access tokens. That makes a stolen refresh token the most damaging thing in an OAuth setup. So store them carefully, on the server, encrypted, and rotate them on every use.
+
+[pause]
+
+Five security rules to remember.
+
+Never log tokens. Logs would turn into a password store.
+
+Check redirect addresses exactly.
+
+Make confidential apps authenticate, and make public apps use pixie.
+
+Rotate refresh tokens. Then a stolen one fails the first time it's replayed, and that replay itself raises an alarm.
+
+And keep access tokens short. Usually they can't be revoked early, so their lifetime is your revocation window.
+
+[pause]
+
+One last time, because it matters. OAuth is not single sign-on. An access token says, this app may do this, on that resource. It doesn't say who you are. That's the job of OpenID Connect, and it's on the next page.

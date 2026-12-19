@@ -1,0 +1,41 @@
+What is PAM?
+
+Privileged access management, or PAM, controls access to the accounts that can change the system itself. Administrators. Root. Service accounts. Any identity where, if it's compromised, it's game over for the environment.
+
+Here's a nice way to compare it with {IAM}. {IAM} asks, who are you, and what may you normally do? PAM asks, who may touch the controls, when, and what did they do while they had them?
+
+[pause]
+
+So what makes an account privileged? It can do at least one of these things. Change security settings, like policies, permissions, or firewall rules. Install or change software and services. Read or change data beyond what a normal user can. Create or change other accounts and their access. Or bypass normal controls, like backups, recovery, or break-glass access.
+
+Notice that's about capability, not job title. The same person can be an ordinary user most of the day, and privileged for one task. What PAM cares about is the state of the account at the moment it's used.
+
+[pause]
+
+PAM exists to solve three problems.
+
+Problem one. Shared and anonymous access. The root password, or the domain admin login, is often known by several people, and used from several machines. When something goes wrong, the logs show the account, not the person. PAM makes access personal again. You sign in as yourself, and the platform carries out the privileged action for you.
+
+Problem two. Standing privilege, and credentials everywhere. The classic audit finding is a service account with domain admin rights that nobody remembers granting. Or an admin password that hasn't changed in four years. The longer a credential exists, the more chances it has to leak. So much of PAM is inventory and reduction. Find the privileged accounts, put them in a vault, rotate them, and remove the ones nobody owns.
+
+Problem three. The audit gap. Frameworks like S-O-C two, P-C-I D-S-S, and I-S-O twenty-seven thousand and one, and every serious security team, want to know. Who did what, with which privileged account, when, and was it approved? Without PAM, the answer is guesswork. With PAM, it comes from session recordings and approval records.
+
+[pause]
+
+Let's put {IAM} and PAM side by side.
+
+{IAM} covers everyone. PAM covers a small group, admins and service accounts.
+
+{IAM} manages everyday access to apps and data. PAM manages access to the systems that control everything else.
+
+{IAM}'s main tools are single sign-on, M-F-A, lifecycle, and least privilege. PAM's are vaults, brokered sessions, and just-in-time access.
+
+And if {IAM} fails, a user account is compromised. If PAM fails, the whole environment is.
+
+They're partners, not rivals. {IAM} decides who you are and what you normally do. PAM decides who may hold the keys for a while, records what they do, and takes the keys back.
+
+[pause]
+
+Whatever the vendor, a PAM program has the same building blocks. Discovery, to find the privileged accounts. Vaulting, to store and rotate credentials. Session management, to broker and record sessions. Just-in-time access, for short, time-boxed grants. And monitoring and review, the audit trail that makes everything else believable.
+
+The rest of this section walks through those pieces, one by one.

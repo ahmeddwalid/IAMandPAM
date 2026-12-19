@@ -1,0 +1,51 @@
+Start here.
+
+Hi. This site has about a hundred and thirty pages, and I know that can feel like a lot. Here's the good news. You don't need to read them in order, and you don't need to read all of them. This page shows you the one path that gets most people from zero to interview ready.
+
+[pause]
+
+Who is this for? You know some I-T or security basics. Maybe networking, or Linux, or Windows administration. And you want to work in identity and access management, or privileged access management. If you already work in {IAM}, feel free to jump straight to the section you need in the sidebar.
+
+[pause]
+
+The path has five stages.
+
+Stage one. Learn the basics. Identity, authentication, authorization, least privilege, and how an account moves from joiner, to mover, to leaver. That takes about six to eight evenings.
+
+Stage two. Learn the protocols. SAML, OAuth two, O-I-D-C, skim, and Kur-burr-oss. In other words, how a sign-in actually travels between systems. Give that three to four weeks.
+
+Stage three. Protect admin access. Vaulting, session recording, and just-in-time access, for the most powerful accounts. About two to three weeks.
+
+Stage four. Build it in a lab. And this one runs alongside the first three. Free home labs with Active Directory, Keycloak, skim, and Vault, so you have real work to show.
+
+And stage five. Get interview ready. Question banks, then the certification and career pages. That's your last two to four weeks.
+
+These times assume about an hour on most weekdays. Go faster wherever you already know the material.
+
+[pause]
+
+So what should you do in your very first hour? Three things.
+
+Read "What is {IAM}". It takes about ten minutes, and it sets up every page after it.
+
+Then read the A-A-A model. Authentication, authorization, and accounting come up in almost every interview.
+
+And then open Lab one, the home lab setup, and check what your machine can run. You'll come back to it in your first week.
+
+[pause]
+
+A quick word on how the pages are built, so you know what you're looking at.
+
+Most pages open with a key points box. If you already know everything in it, move on. No guilt.
+
+The flows and architectures are drawn as diagrams. Read the diagram first, then the text under it.
+
+Some pages end with a few knowledge-check questions. Answer them before you open the next page.
+
+And in the interview question banks, each answer stays folded until you open it. Say your answer out loud first, then compare.
+
+[pause]
+
+One last thing. If you already know where you're going, the home page has three role tracks. Cloud {IAM} and DevSecOps. Enterprise PAM. And {IAM} architecture and governance. Each one lists six pages in order. Pick the one closest to the job you want, and follow that instead.
+
+That's it. Open "What is {IAM}", and let's begin.

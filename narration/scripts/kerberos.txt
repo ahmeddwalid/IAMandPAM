@@ -1,0 +1,61 @@
+Kur-burr-oss, and Windows authentication.
+
+In an Active Directory domain, LDAP is how applications read the directory. But the protocol that actually signs you in is Kur-burr-oss. It lets you prove who you are to a service, without your password ever crossing the network. Once you understand the ticket exchange on this page, you understand Windows single sign-on. And you'll understand why attacks like Kerberoasting and golden tickets exist.
+
+[pause]
+
+First, the players.
+
+A principal is anything the domain knows. A user, like Alice, or a service, like a web server.
+
+The K-D-C, or key distribution center, hands out tickets. In Active Directory, every domain controller runs one.
+
+The K-R-B-T-G-T account is a special domain account. Its key encrypts every ticket-granting ticket. That makes its hash the crown jewel of the whole domain.
+
+The ticket-granting ticket, or T-G-T, proves you signed in to the domain. By default in Active Directory, it lasts ten hours.
+
+And a service ticket proves you may talk to one specific service.
+
+[pause]
+
+Now the exchange. It happens in three legs.
+
+Leg one. You sign in, and prove your password once to the K-D-C. In return, you get your ticket-granting ticket.
+
+Leg two. When you want a service, say a file share, you show your T-G-T to the K-D-C, and ask for a service ticket for that one server.
+
+Leg three. You present that service ticket to the server. It trusts the K-D-C's encryption, and lets you in.
+
+So, your password proves who you are once. The T-G-T vouches for you all day. And each service trusts the K-D-C. The service never sees your password. That's single sign-on, Windows style.
+
+[pause]
+
+Two details save a lot of troubleshooting. Tickets carry timestamps, so clocks must be in sync. Active Directory allows five minutes of skew by default. A "time skew" error is a time problem, not a password problem. And when your T-G-T expires, your machine quietly renews it for you.
+
+[pause]
+
+Then there's N-T-L-M, the older Windows protocol that survives as a fallback. It's weaker in two ways. The server never proves itself to the client. And it's built on the password hash, so anyone holding the hash can sign in as you, without knowing the password. That's pass-the-hash. That's why enterprises switch N-T-L-M off wherever Kur-burr-oss can do the job.
+
+[pause]
+
+Delegation lets a service act on your behalf, to reach another service behind it, like a web tier calling a database. Unconstrained delegation is dangerous. If that service is compromised, the attacker gets the tickets of everyone who used it. Constrained delegation limits it to named services. And resource-based delegation lets the target service decide who may act on users' behalf. Treat all delegation settings as privileged, and review them.
+
+[pause]
+
+Now the attacks, briefly.
+
+Kerberoasting requests a service ticket, then cracks a weak service account password offline.
+
+A golden ticket forges a T-G-T, using the stolen K-R-B-T-G-T hash.
+
+A silver ticket forges a service ticket, using a service account's key.
+
+Pass-the-hash and pass-the-ticket replay stolen credentials from another machine.
+
+And D-C sync pretends to be a domain controller, to pull password hashes.
+
+Notice the pattern. Every attack goes after a key or a ticket. So the defences are always the same family. Tiered admin accounts. Long, rotated service account passwords. A-E-S only encryption. Short ticket lifetimes. And good monitoring.
+
+[pause]
+
+For interviews, expect two questions. Explain how single sign-on works, which is the three legs. And what happens when Kur-burr-oss fails? Usually one of four things. Clocks out of sync. A service name that doesn't match. A missing or stale key on the service. Or a service account password that changed without the service being updated.

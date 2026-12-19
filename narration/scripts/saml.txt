@@ -1,0 +1,49 @@
+SAML.
+
+SAML is the single sign-on protocol of the enterprise. It's how you sign in once, at a central identity provider, and get into many applications without typing your password again. It's built on X-M-L, it's older than O-I-D-C, and it's still the default way most business software plugs into a company's sign-in.
+
+[pause]
+
+There are two roles. The identity provider, or I-D-P, signs you in and issues statements about you. And the service provider, which is simply the application you want to reach.
+
+They trust each other through metadata. Each side publishes its certificates and its addresses, and each checks the other's signatures. There's no shared session between them. The trust is set up in advance, and it's cryptographic.
+
+[pause]
+
+Let's walk through a sign-in that starts at the application. That's the common case.
+
+You open the app.
+
+The app sees you have no session, so it sends your browser to the identity provider, with a request.
+
+You sign in at the identity provider.
+
+The identity provider creates a signed assertion, and your browser carries it back, posting it to the app's assertion consumer service address.
+
+And the app checks the signature, checks the assertion was meant for it, and checks the time window. Only then does it start your session.
+
+[pause]
+
+What's inside that assertion? Who you are, called the name I-D. Your attributes, like groups and email. And conditions, like how long it's valid, and which app it's for. That audience part really matters. An assertion issued for one app must be worthless at another.
+
+[pause]
+
+There's also a flow that starts at the identity provider's portal, where you pick an app from a list. It's convenient, but riskier. The app receives an assertion it never asked for, so it can't match it to a request. Use it only inside a portal that already signed you in.
+
+[pause]
+
+SAML is powerful, but unforgiving. Here's what goes wrong in real life.
+
+An app that doesn't properly check the signature will accept forged assertions.
+
+If the identity provider changes the format of the name I-D, say from email to an internal I-D, every app quietly starts creating brand new accounts.
+
+Signing certificates expire and get rotated. If an app has the old one hard-coded, sign-in breaks for everyone on rotation day. That's the highest-risk maintenance task in SAML. Good identity providers publish both certificates during the changeover, so apps can trust both for a while.
+
+Clocks drift. If the two servers disagree by more than a few minutes, the assertion is rejected. And the fix is time sync on both ends, not a config change.
+
+And sessions are separate. Revoking at the identity provider doesn't end existing app sessions, unless single logout is set up and honoured.
+
+[pause]
+
+So, SAML or O-I-D-C? A good rule of thumb. Use SAML where the vendor expects it, which is a lot of business software, and government or education federations. Use O-I-D-C for modern web and mobile apps, and anything with A-P-Is. Both give the same promise. Sign in once, and carry that trust safely into the app.

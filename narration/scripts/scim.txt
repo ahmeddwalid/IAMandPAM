@@ -1,0 +1,47 @@
+Skim. Spelled S-C-I-M.
+
+Skim is the provisioning protocol. It creates, updates, and deactivates user accounts in applications automatically, instead of someone clicking through an admin panel. Whenever you hear about joiner, mover, and leaver automation, skim is usually how those events actually reach the apps.
+
+[pause]
+
+Why do we even need a protocol for this? Because without one, every integration is custom. Each app needs its own connector, each with its own quirks, and that's exactly where provisioning quietly falls apart. With skim, the app exposes one standard A-P-I, and the identity system speaks one language to all of them.
+
+[pause]
+
+So what does it look like? Skim is a REST A-P-I, with a standard JSON format. The identity system is the client. The application is the server. And the lifecycle events map neatly onto web requests.
+
+Someone joins. The identity system posts a new user.
+
+Someone moves to a new role. It sends a patch, with just the changes.
+
+Someone leaves. It sends a patch that sets active to false. The account stays for audit, but it can't sign in anymore.
+
+And later, after the retention period, a delete purges the user, and their group memberships go with them.
+
+Groups sync the same way, and that matters, because group membership is how most apps decide roles.
+
+[pause]
+
+Two design properties make skim safe for production.
+
+The first is idempotency. That's a big word for a simple idea. If a request is retried, nothing gets duplicated. Create the same user twice, and you still have one user.
+
+The second is the external I-D. It ties the app's record to the source system's I-D, so reconnects and re-syncs don't split one person into two records.
+
+[pause]
+
+Now, the pitfalls. Four of them.
+
+Apps only support part of the standard. So the real contract is your attribute mapping table. Write it down, because that's what breaks when H-R adds a new field.
+
+Attribute mapping affects access. If someone's department or groups fail to sync, the app makes decisions on stale data. So skim sync health is an access control, not just plumbing.
+
+Large first-time syncs need paging, and some apps handle that badly.
+
+And watch for loops. If two systems provision each other, you can end up with duplicates. The rule is one authoritative source for each attribute.
+
+[pause]
+
+Here's a neat way to see where skim fits. LDAP is the read side. SAML and O-I-D-C are the sign-in side. And skim is the write side. An app's integration is complete when it can be read, signed into, and provisioned. That's a great checklist for any new app.
+
+And remember, of all of this, deprovisioning is the part that matters most for security. Turning access off on time is the whole point.

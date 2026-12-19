@@ -1,0 +1,43 @@
+Authorization.
+
+Once a system knows who you are, it has to decide what you may do. That's authorization. And at its heart, it's always the same sentence. Allow this person to do this action, on this resource, when these conditions hold.
+
+Every model on this page is just a different way of organising that sentence.
+
+[pause]
+
+The most common model is role-based access control, or R-back. R-B-A-C.
+
+A role is a named bundle of permissions, like finance manager. People get access by being given roles. So the chain goes like this. Users hold roles. Roles carry permissions. And permissions apply to resources.
+
+Why does R-back win? Because it scales. With thousands of people and hundreds of permissions, granting by role is the only way a human can keep track. Reviews become simple too. Who holds finance manager?
+
+But it has limits. Every new combination of needs tempts someone to create a new role, and soon you have hundreds of them. That's called role explosion. And roles describe who you are, not what the situation is. "Finance manager" can't easily say, but not during a blackout window.
+
+[pause]
+
+That's where attribute-based access control comes in, A-back. A-B-A-C.
+
+Instead of roles, it looks at attributes. Of the person, like department or device. Of the resource, like how sensitive it is. Of the action, read or delete. And of the environment, like time, location, or risk.
+
+A policy reads almost like a sentence. Allow reading clinical records, where the department is cardiology, during working hours, on a managed device. And it's decided fresh, on every request.
+
+The cost? Policies need careful design and testing. And it's harder to tell an auditor who can do what, because the answer is a calculation, not a list. Here's a nice way to remember it. If R-back is a spreadsheet, A-back is a program. And programs need tests.
+
+[pause]
+
+In practice, most modern systems mix the two. Some people call it policy-based access control. A common pattern is, R-back for what, A-back for when. Roles set the baseline, and attribute rules adjust it on each request. You get the auditability of roles, with the flexibility of context.
+
+[pause]
+
+There's one more choice. Where does the decision happen?
+
+In the static style, each application checks roles itself. Simple, but every app does it a little differently, and things drift.
+
+In the dynamic style, apps ask a central decision point, at the moment of the request. One policy change reaches every app at once, and it's all logged centrally. This is what zero trust assumes. The trade-off is that you now depend on that engine being fast and available, so teams cache decisions for a short time.
+
+[pause]
+
+So how do you choose? Stable roles and lots of users, start with R-back. Changing conditions and fine-grained cloud resources, add A-back. And if you're a small team with one app, start with roles, and only add attributes when you really need them.
+
+Whatever you pick, the same discipline applies. Least privilege, and regular reviews. Next, we move on to the protocols that carry identity between systems.
